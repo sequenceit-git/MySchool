@@ -1,16 +1,11 @@
-# Student ERP System — Complete Setup & Documentation
+# MySchool – Complete Setup & Documentation
 
-**Live Deployment:** [https://oliveflow.gt.tc/](https://oliveflow.gt.tc/)
+**MySchool** is a premium, modern, and highly modular web-based Educational ERP designed for academic institutions to manage students, academic planning, schedules, exams, attendance, financial records, library books, and internal notifications from a unified administrative dashboard.
 
-
-
-
-
-
-> **Project:** Student ERP (Enterprise Resource Planning for Educational Institutions)  
-> **Version:** 1.0.0  
-> **Stack:** PHP 8+, MySQL, Bootstrap 5, Chart.js, Bootstrap Icons  
-> **Environment:** XAMPP (Apache + MySQL) on Windows  
+> **Project:** MySchool (Enterprise Resource Planning for Educational Institutions)  
+> **Version:** 1.1.0  
+> **Theme:** Lumina Academic (Sophisticated Forest Green & Ambient Slate)  
+> **Stack:** PHP 8.2+, MySQL, Bootstrap 5.3, Chart.js, Bootstrap Icons  
 
 ---
 
@@ -19,315 +14,221 @@
 1. [Project Overview](#1-project-overview)
 2. [Technology Stack](#2-technology-stack)
 3. [Setup & Installation](#3-setup--installation)
-4. [Customization Guide (URL & Database)](#4-customization-guide-url--database)
-5. [Directory Structure](#5-directory-structure)
-6. [Module Details (20+ Modules)](#6-module-details-20-modules)
-7. [Navigation & Routing](#7-navigation--routing)
-8. [UI / Design System](#8-ui--design-system)
-9. [Security Implementation](#9-security-implementation)
-10. [Known Limitations & Future Scope](#10-known-limitations--future-scope)
+   - [Local Development (XAMPP / PHP CLI)](#option-a-%E2%85%B0-local-development-xampp--php-cli)
+   - [Docker Deployment (Recommended)](#option-b-%E2%85%B1-docker-deployment-recommended)
+4. [Customization & Environment Variables](#4-customization--environment-variables)
+5. [Lumina Academic Design System](#5-lumina-academic-design-system)
+6. [Directory Structure](#6-directory-structure)
+7. [Module Details & Access Levels](#7-module-details--access-levels)
+8. [Security Implementation](#8-security-implementation)
+9. [Database Truncation & Mock Data](#9-database-truncation--mock-data)
 
 ---
 
 ## 1. Project Overview
 
-Student ERP is a comprehensive, modular web-based ERP designed for educational institutions to strictly manage students, academic planning, attendance, fees, faculty, and system administration from a centralized dashboard.
+MySchool provides administrative departments and faculty with high-density, legible, and clear workspaces to manage day-to-day institution operations.
 
-**Key Features:**
-- **Student Information Management (SIM)** — Profiles, admission records, parent directory.
-- **Academic Management** — Programs, batches, subjects, and course mappings.
-- **Faculty & Staff HR** — Hiring details, categories, designations, and workload allocation.
-- **Attendance & Examinations** — Tracking student attendance and scheduling exams.
-- **Fees & Library** — Record payments with receipts, library book catalog with copy tracking.
-- **Communications** — Internal announcements and alerts dashboard.
+**Core Highlights:**
+- **Student Directory & Profiles (SIM)**: Full enrollment details, personal information, parent directory, and academic status.
+- **Academic Programs & Course Mappings**: Define programs (e.g. B.Tech), manage batches, allocate subjects, and assign schedules.
+- **Faculty & HR**: Dynamic hiring categories, designations, and payroll/workload allocation.
+- **Timetable & Scheduling**: Fully responsive course timetable with automatic color-coding of class subjects.
+- **Fees & Financials**: Record transaction history and generate printable receipts.
+- **Library Management**: Dynamic book cataloging, tracking book status (active, damaged, lost).
+- **Audit Logs**: Automatic tracking of administrative edits and system logins.
 
 ---
 
 ## 2. Technology Stack
 
-| Layer | Technology |
-|---|---|
-| **Backend** | PHP 8+ (Procedural structure with robust PDO abstractions) |
-| **Database** | MySQL 8+ via PDO prepared statements |
-| **Frontend UI** | Bootstrap 5.3 Framework + Custom CSS |
-| **Icons & Charts** | Bootstrap Icons 1.11, Chart.js (via CDN) |
-| **Fonts** | Inter (Google Fonts) |
-| **Server** | Apache (XAMPP environment recommended) |
-| **Authentication** | PHP Sessions + Secure `password_verify()` |
+| Layer | Technology | Description |
+|---|---|---|
+| **Backend** | PHP 8.2+ | Procedural structure with secure PDO abstractions. |
+| **Database** | MySQL 8.0+ | Database engine, fully prepared statements. |
+| **Frontend UI** | Bootstrap 5.3 + Custom CSS | Mobile-responsive fluid layout with Lumina Academic styling. |
+| **Charts** | Chart.js | Real-time analytics, line trends, and demographic distribution. |
+| **Icons & Fonts** | Bootstrap Icons, Inter | Sleek vector iconography and legible geometric typeface. |
+| **Containerization** | Docker, Docker Compose | Self-contained, multi-container architecture. |
 
 ---
 
 ## 3. Setup & Installation
 
-Follow these instructions exactly to get the ERP up and running in minutes.
+### Option A Ⅰ — Local Development (XAMPP / PHP CLI)
 
-### Step 1 — Verify Environment
-Ensure you have **XAMPP** installed and both **Apache** and **MySQL** are running in the XAMPP Control Panel.
+1. **Import Database**:
+   - Open `phpMyAdmin` (typically `http://localhost/phpmyadmin`).
+   - Create a database named `college_db` (collation: `utf8mb4_general_ci`).
+   - Click the **Import** tab, select `resources/college_db.sql` from this repository, and click **Import**.
+2. **Environment File**:
+   - Copy `.env.example` to `.env`.
+   - Update database credentials (local root user usually has an empty password):
+     ```env
+     DB_HOST=localhost
+     DB_USER=root
+     DB_PASS=
+     DB_NAME=college_db
+     BASE_URL=http://localhost:8080
+     ```
+3. **Run Application**:
+   - Serve using standard PHP CLI from the project root:
+     ```bash
+     php -S localhost:8080
+     ```
+   - Open `http://localhost:8080` in your web browser.
 
-### Step 2 — Import the Database
-1. Open your browser and navigate to `http://localhost/phpmyadmin`
-2. Create a new database named **`college_db`**. Ensure the collation is `utf8mb4_general_ci`.
-3. Select the newly created `college_db` database on the left sidebar.
-4. Click the **Import** tab at the top.
-5. Click **Go** to run the import. This sets up all 20+ tables along with sample/dummy data.
+### Option B Ⅱ — Docker Deployment (Recommended)
 
-### Step 3 — Configure Environment Variables
-1. In the root directory, you will find a file named **`.env.example`**.
-2. Create a copy of this file and rename it to **`.env`**.
-3. Open **`.env`** and update the database credentials if they differ from the defaults:
-   ```env
-   DB_HOST=localhost
-   DB_USER=root
-   DB_PASS=your_password
-   DB_NAME=college_db
-   ```
+1. **Environment File**:
+   - Copy `.env.example` to `.env`. You don't need to change `DB_HOST=localhost` here; the docker-compose orchestrator will override it automatically inside the container.
+2. **Run Containers**:
+   - Build and start the services:
+     ```bash
+     docker-compose up --build -d
+     ```
+   - Open `http://localhost:8080` in your browser.
+   - *Note:* The database container is self-initializing. It automatically imports the seed data from `resources/college_db.sql` on the first boot.
 
-### Step 4 — Visit the Application
-Once the database is imported and the `.env` is configured, you can access the project:
-**URL:** `http://localhost/Ex_OliveFlow`
+### Default Login Credentials
 
-### Step 5 — Default Login Credentials
-Use the following credentials to access the Admin Dashboard:
-- **Email:** `abc@domain.com`
-- **Password:** `123456`
-  
-Use the following credentials to access the Faculty Dashboard:
-- **Email:** `abcf@domain.com`
-- **Password:** `123456`
----
-
-## 4. Customization Guide (URL & Database)
-
-It is highly likely you will want to deploy this app to a live server or simply change the folder name. Here is exactly where you make those changes.
-
-### How to change the Project Folder Name (Base URL)
-Currently, the app expects to be inside a folder named `studentErpFin`. If you rename the folder to something like `my_college_erp` or upload it to a live domain (`https://erp.mycollege.com`), you **must** update the `BASE_URL` constant.
-
-1. Open the file: `config/config.php`
-2. Find this line:
-   ```php
-   define('BASE_URL', 'http://localhost/Ex_OliveFlow');
-   ```
-3. Change it to your new path or live domain:
-   ```php
-   // Example local change:
-   define('BASE_URL', 'http://localhost/my_college_erp');
-   
-   // Example live domain change:
-   define('BASE_URL', 'https://erp.mycollege.com');
-   ```
-*Warning: If you do not update this, all CSS/JS assets and links will break!*
-
-### How to change the Database Name/Credentials
-If you name your database something different (e.g., `college_db`) or upload it to a production server with a specific username/password:
-
-1. Open the file: `config/config.php`
-2. Update the following constants to match your MySQL server details:
-   ```php
-   define('DB_HOST', 'localhost'); // Leave as localhost on most servers
-   define('DB_USER', 'your_production_username');
-   define('DB_PASS', 'your_production_password');
-   define('DB_NAME', 'college_db'); // Name of your imported database
-   ```
+* **System Administrator**:
+  - **Email**: `abc@domain.com`
+  - **Password**: `123456`
+* **Faculty Member**:
+  - **Email**: `abcf@domain.com`
+  - **Password**: `123456`
 
 ---
 
-## 5. Directory Structure
+## 4. Customization & Environment Variables
+
+MySchool supports seamless local-to-docker switching using a smart environment loader (`config/config.php`). If environment variables (like `DB_HOST=db`) are injected by Docker Compose, they automatically take precedence over the local values defined in your `.env` file.
+
+* **Production URL**: When deploying, update `BASE_URL` in `.env` (or override it in the container config) to your server's domain name (e.g., `https://myschool.domain.com`) so that resource paths load correctly.
+* **Government Issued IDs**: The application uses generalized `Gov. Issued ID` (formerly Aadhaar No.) labels globally to accommodate international compliance and multiple ID formats.
+
+---
+
+## 5. Lumina Academic Design System
+
+MySchool is designed around the **Lumina Academic** color profile to evoke institutional authority and administrative clarity:
+
+* **Primary Accents**: Sophisticated Forest Green (`#1B4332`) used for headers, active tabs, and primary action buttons.
+* **Secondary Accents**: Deep Forest Green (`#012D1D`) for sidebars and dark-mode high-contrast headers.
+* **Soft-Semantic Statuses**: KPI cards utilize 8% opacity background color fills with high-contrast text to remain visual but subtle:
+  - Students: Green tint (`rgba(27,67,50,0.08)`)
+  - Faculty: Red tint (`rgba(186,26,26,0.08)`)
+  - Programs: Brown tint (`rgba(64,27,27,0.08)`)
+  - Batches: Slate tint (`rgba(25,28,29,0.08)`)
+* **ID Badges**: Admission codes and roll numbers are rendered as clean, custom navy blue inline badges (`#1E3A8A`) on soft-blue backgrounds to stand out cleanly from tabular data.
+
+---
+
+## 6. Directory Structure
 
 ```text
-studentErpFin/
-├── config/config.php               # DB credentials, BASE_URL, session initialization
+MySchool/
+├── config/config.php               # Core database, environment loading, session initialization
 ├── controller/
-│   ├── AuthController.php          # Secure login / logout handler
-│   └── (Other operational controllers)
+│   ├── AuthController.php          # Login, logout routing & SMTP email notifications
+│   └── StaffController.php         # Staff activity & salary disbursements handlers
 ├── assets/
-│   ├── css/custom.css              # Full UI/UX Design System (Colors, layout)
-│   └── js/custom.js                # Sidebar toggles, flash messages, JS confirms
+│   ├── css/custom.css              # Lumina Academic stylesheet design system
+│   └── js/custom.js                # UI layout controllers, flash indicators, confirm prompts
 ├── view/
-│   ├── landing.php                 # Beautiful login page
-│   ├── layout/header.php           # Top navbar with drop-downs (includes CSS imports)
-│   ├── layout/sidebar.php          # Collapsible sidebar
-│   ├── layout/footer.php           # Script imports
-│   ├── dashboard/index.php         # Main dashboard with Chart.js stats
-│   ├── students/                   # SIM operations (index, add, edit, view)
-│   ├── faculty/                    # Staff HR operations (allocations, designations)
-│   ├── institutes/                 # Institute hierarchy and branches
-│   ├── programs/                   # Core academic hierarchy (programs, batches, subjects)
-│   ├── fees/                       # Fee records and receipt generation
-│   ├── (And various other robust module folders...)
-├── final_db_setup.sql              # The REQUIRED database schema & dummy data
-├── index.php                       # MAIN ROUTER (All traffic passes through here)
+│   ├── landing.php                 # Dynamic custom login page
+│   ├── layout/header.php           # App navbar & drop-downs (includes SVG branding)
+│   ├── layout/sidebar.php          # Multi-level administrative sidebar
+│   ├── layout/footer.php           # Scripts & footer declarations
+│   ├── dashboard/index.php         # Overview panel with Chart.js configurations
+│   ├── analytics/index.php         # Revenue, registration and student statistics
+│   ├── scheduling/index.php        # timetable manager & scheduling grid
+│   ├── students/                   # SIM CRUD operations (Index, Add, Edit, View)
+│   ├── faculty/                    # Staff HR CRUD operations (Index, Add, Edit, View)
+│   ├── (Other modular directories: fees, library, parent-portal, etc.)
+├── resources/
+│   └── college_db.sql              # Target database schema & initial seed data
+├── Dockerfile                      # Web service image configuration
+├── docker-compose.yml              # Container orchestration setup
+├── custom-php.ini                  # PHP server configurations
+├── index.php                       # Application router & RBAC gatekeeper
 └── README.md                       # This file
 ```
 
 ---
 
-## 6. Module Details (20+ Modules)
+## 7. Module Details & Access Levels
 
-| Category | Modules | Core Features |
-|---|---|---|
-| **Auth & Profile** | Login, Registration, Profile | Role-based registration (Student/Faculty/Admin), unified session management, and extended profile editing. |
-| **Overview** | Dashboard, Analytics | Real-time visual metrics, KPI stat cards, charts representing system health. |
-| **People** | Students, Faculty, Parent Portal | Full CRUD for profiles, automated ID generation, designation tracking, guardian mapping. |
-| **Academics** | Programs, Batches, Subjects, Courses | Creating multi-year programs, assigning subjects, scheduling batches. |
-| **Operations** | Attendance, Exams, Fees, Library | Date-based attendance filtering, fee transactions, exam scheduling, book cataloging. |
-| **Structure** | Institutes, Departments, Branches | Useful for multi-campus management and isolating departmental data. |
-| **System** | Communications, System Settings | Compose internal alerts/notices, manage institution name/branding dynamically. |
+The platform enforces Role-Based Access Control (RBAC) at both the sidebar layout layer and the router gatekeeper (`index.php`):
+
+* **Administrator**: Full system privileges, including multi-campus structures, system settings, staff hiring, leave balances, and database audit logs.
+* **Faculty**: Access to academic courses, batch configurations, timetable class schedules, student attendance, and examination entries.
+* **Student**: View-only access to their own attendance history, examination marks, registered courses, and personal profile options.
 
 ---
 
-## 7. Role-Based Authorization (RBAC)
+## 8. Security Implementation
 
-The system enforces strict access control at both the UI (sidebar/navbar) and the Router level (`index.php`):
-
-- **Admin**: Full access to all modules, including Institute setup, Staff HR, and System Settings.
-- **Faculty**: Can manage Academics (Programs, Batches, Subjects), Attendance, and Examinations. Cannot modify Institute structure or other Staff records.
-- **Student**: View-only access to their own Performance, Attendance, and Courses. Can fully manage their own Profile. Access to management-level modules is strictly blocked.
-
----
-
-## 8. Implementation Guide: Profile Image Uploading
-
-While the current version stores profile data in the database, you can implement photo uploads by following these steps:
-
-### Step 1: Update the Database
-Add a `profile_image` column to your profile tables:
-```sql
-ALTER TABLE students ADD COLUMN profile_image varchar(255) DEFAULT 'default-avatar.png';
-ALTER TABLE staff ADD COLUMN profile_image varchar(255) DEFAULT 'default-avatar.png';
-```
-
-### Step 2: Create an Upload Directory
-Create a folder named `uploads/profiles/` in your project root and ensure it has write permissions (`chmod 777` on Linux).
-
-### Step 3: Add `enctype` to the Profile Form
-In `view/system/profile.php`, update the `<form>` tag:
-```html
-<form method="POST" enctype="multipart/form-data">
-```
-
-### Step 4: Handle the File in PHP
-Add this logic to the POST handler in `profile.php`:
-```php
-if (isset($_FILES['profile_pic']) && $_FILES['profile_pic']['error'] == 0) {
-    $target_dir = "uploads/profiles/";
-    $file_ext = pathinfo($_FILES["profile_pic"]["name"], PATHINFO_EXTENSION);
-    $new_name = $_SESSION['user_id'] . "_" . time() . "." . $file_ext;
-    $target_file = $target_dir . $new_name;
-
-    if (move_uploaded_file($_FILES["profile_pic"]["tmp_name"], $target_file)) {
-        // Update the DB with $new_name
-    }
-}
-```
+* **SQL Injection Shield**: 100% prepared statement executions using PDO `prepare()` and `execute()`.
+* **XSS Defense**: Strict wrapper escaping with `htmlspecialchars()` on all dynamic outputs.
+* **Session Integrity**: Secure session validations. Invalid session lookups automatically clear cookies and redirect back to the home page.
+* **Cryptographic Hashes**: System passwords hashed securely using Bcrypt `password_hash()`.
 
 ---
 
-## 9. UI / Design System
-... (rest of the content)
+## 9. Database Truncation & Mock Data
 
-
-The application boasts a premium, modern aesthetic using CSS variables located at the top of `assets/css/custom.css`.
-
-**Core Palette:**
-- **Accent/Primary:** Olive Green (`#4a7c59`)
-- **Secondary/Dark:** Charcoal (`#2c3e50`)
-- **Danger/Alert:** Maroon (`#800000`)
-- **Background:** Soft Gray (`#f0f2f5`)
-
-**Components:**
-- **Cards:** Soft drop-shadows with hover translation (lift) effects.
-- **Alerts:** Dynamic fixed flash messages that auto-dismiss after 4 seconds using CSS animation.
-- **Forms:** Customized border-focus rings reflecting the primary olive color instead of standard Bootstrap blue.
-
----
-
-## 9. Security Implementation
-
-- **SQL Injection Prevention:** 100% usage of PDO Prepared Statements `prepare()` and `execute()`.
-- **Cross-Site Scripting (XSS):** Data printed to the HTML body is wrapped in `htmlspecialchars()` to prevent malicious script injection.
-- **Session Jacking Mitigation:** Strict session tracking. No page can be loaded without `$_SESSION['user_id']` being active.
-- **Password Hashes:** Raw passwords are NEVER stored in the database. PHP's robust `password_hash()` (Bcrypt) and `password_verify()` are used.
-- **Action Confirmation:** JavaScript interception requires users to confirm irreversible actions (like deletes) using a `.confirm-delete` class bind.
-
----
-
-## 10. Known Limitations & Future Scope
-
-While the system handles data beautifully via database inputs, some aspects are designed for future scalability:
-
-1. **File Uploads:** The database schemas have hooks for student photos, signatures, and ID cards, but the actual file-system upload utility requires wiring up in a future update.
-2. **Granular Role-Based Access Control (RBAC):** Currently, all logged-in administrators have sweeping access. Future builds could restrict Faculty users to only view their designated class schedules or mark attendance specifically for their batches.
-3. **Automated Exports:** PDF/Excel generation for mark-sheets and fee receipts from the web views.
-
----
-
-## 11. Database Reset & Mock Data Generation
-
-During development or testing, you might need to completely wipe the existing database and generate fresh, randomized test data. You can securely clear out all existing records without breaking table relationships using the following SQL snippet:
+For testing, you can truncate all tables in `college_db` without breaking relational constraints by executing:
 
 ```sql
--- Disable foreign key checks to avoid constraint errors
 SET FOREIGN_KEY_CHECKS = 0;
-
--- Truncate tables (order does not matter now)
 TRUNCATE TABLE users;
 TRUNCATE TABLE system_settings;
 TRUNCATE TABLE institute_types;
 TRUNCATE TABLE institutes;
 TRUNCATE TABLE departments;
 TRUNCATE TABLE branches;
-
 TRUNCATE TABLE academic_programs;
 TRUNCATE TABLE academic_batches;
 TRUNCATE TABLE subjects;
 TRUNCATE TABLE course_mappings;
 TRUNCATE TABLE class_schedules;
-
 TRUNCATE TABLE staff_categories;
 TRUNCATE TABLE staff_designations;
 TRUNCATE TABLE staff;
 TRUNCATE TABLE staff_subject_allocations;
 TRUNCATE TABLE staff_leave_balance;
-
 TRUNCATE TABLE students;
-
 TRUNCATE TABLE attendance;
 TRUNCATE TABLE student_attendance_summary;
 TRUNCATE TABLE examinations;
 TRUNCATE TABLE student_grades;
-
 TRUNCATE TABLE fee_transactions;
 TRUNCATE TABLE communications;
 TRUNCATE TABLE library_books;
-
--- Re-enable foreign key checks
 SET FOREIGN_KEY_CHECKS = 1;
 ```
 
-### Generative AI Prompt for Fake Data (DeepSeek / ChatGPT)
-If you want to quickly populate the database with extensive, customized, and realistic mock data after truncating, copy and paste the prompt below into an LLM like [DeepSeek](https://chat.deepseek.com/) or ChatGPT. 
+### Prompt for Generating Mock Data
+To populate the database with randomized realistic records after truncation, paste this prompt into a generative AI (e.g. DeepSeek or ChatGPT):
 
-This prompt is heavily detailed to ensure the AI explicitly matches the exact architecture of this ERP project:
-
-> "I have an extremely flexible, modular standard MySQL database for an educational Student ERP system where Admins can dynamically add, update, and delete entries. I have truncated the database and need realistic, custom testing data. Generate complete standard raw SQL `INSERT INTO` statements (use bulk inserts). 
+> "Generate complete MySQL `INSERT INTO` queries (using bulk inserts) to populate my Student ERP database. Maintain strict relational reference integrity (match child records to parent IDs) and respect all ENUM definitions.
 > 
-> *Constraint Rules:* Ensure every foreign key ID matches corresponding primary keys inserted in your referenced tables. Maintain sensible data logic and abide by all these table schemas and ENUM constraints:
+> 1. `users`: Create 1 admin, 4 faculty, and 12 students. Use valid Bcrypt hashed passwords.
+> 2. `institutes`, `institute_types`: Create 1 college institute.
+> 3. `departments`, `branches`: Map 3 academic branches (e.g. CST, ECE) to the institute.
+> 4. `academic_programs`, `academic_batches`: Setup programs (e.g. B.Tech CST) and link active batches.
+> 5. `subjects`, `course_mappings`: Map 12 subjects (core, lab, elective) to programs and assign them to faculty.
+> 6. `class_schedules`: Schedule classes across Monday–Friday referencing correct batch and room IDs.
+> 7. `staff_categories`, `staff_designations`: Add standard 'Teaching' category.
+> 8. `staff`: Insert details for the 4 faculty members.
+> 9. `students`: Add details for the 12 students linked to correct batches and users.
+> 10. `attendance`, `examinations`, `student_grades`: Insert random attendance logs, examinations, and student marks matching the active subjects.
+> 11. `fee_transactions`: Add tuition transactions (paid, pending) mapped to students.
+> 12. `library_books`, `communications`: Add 6 books and some announcement alerts.
 > 
-> 1. `users`: generate 1 admin, 4 faculty, and 12 students. (`role` ENUM('admin', 'faculty', 'student'), `status` ENUM('active', 'suspended', '')). Use a standard valid bcrypt password hash.
-> 2. `institutes`, `institute_types`: Generate 1 detailed college institute.
-> 3. `departments`, `branches`: Map 3-4 distinct academic departments (e.g., CST, ECE) to the institute (`type` ENUM('academic', 'administrative', 'support')).
-> 4. `academic_programs`, `academic_batches`: Generate 3 academic programs (e.g. Diploma in CST) and link related active batches to them accurately.
-> 5. `subjects`, `course_mappings`: Generate 12 varied subjects (`subject_type` ENUM('core','elective','lab','project','seminar','workshop')). Map these to existing programs, batches, and assign them to generated faculty members.
-> 6. `class_schedules`: Schedule different subjects throughout the week referencing proper batch and faculty IDs.
-> 7. `staff_categories`, `staff_designations`: Add standard 'Teaching' & 'Non-Teaching' roles.
-> 8. `staff`: Insert your 4 faculty members and map them correctly to categories/designations. (`gender` ENUM('male','female','other')).
-> 9. `students`: Insert the 12 generated students. You MUST tie them properly to `program_id`, `batch_id`, and `user_id`. Ensure `status` ENUM('active','inactive','graduated','suspended','discontinued','completed') is respected. Include realistic parent details.
-> 10. `attendance`, `examinations`, `student_grades`: Generate random robust attendance logs (`status` ENUM('present','absent','late','half_day')). Create exams and populated grading mappings for your students tied to subjects.
-> 11. `fee_transactions`: Generate fee tuition receipts mapping to students (`payment_status` ENUM('paid','partial','pending')).
-> 12. `library_books`, `communications`: Add 6-8 library books (`status` ENUM('active','lost','damaged','withdrawn')) and some standard notice alerts (`message_type` ENUM('notice','alert','email','sms')).
-> 
-> Return ONLY valid SQL that is rigorously structured and ready to explicitly execute against the DB without throwing constraint check constraint errors."
+> Return ONLY executable, constraint-safe SQL statements."
 
 ---
-*Developed proudly with PHP 8, MySQL, and Bootstrap 5.*
+*Developed proudly for modern educational institutions.*
