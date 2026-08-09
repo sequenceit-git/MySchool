@@ -1,10 +1,10 @@
 <?php
 // view/system/profile.php — Enhanced Profile Management
 require_once __DIR__ . '/../../config/config.php';
-$pdo = new PDO("mysql:host=".DB_HOST.";dbname=".DB_NAME.";charset=utf8mb4", DB_USER, DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4", DB_USER, DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 
 $user_id = $_SESSION['user_id'];
-$role    = $_SESSION['user_role'] ?? 'admin';
+$role = $_SESSION['user_role'] ?? 'admin';
 
 // Fetch base user
 $u = $pdo->prepare("SELECT * FROM users WHERE id=?");
@@ -13,7 +13,7 @@ $user = $u->fetch(PDO::FETCH_ASSOC);
 
 // GUEST MODE: no DB row exists for guest (-1); render placeholder data
 if (empty($_SESSION['is_guest']) === false && !$user) {
-    $user = ['id'=>-1, 'name'=>'Guest Admin', 'email'=>'guest@demo.invalid', 'status'=>'active', 'created_at'=>date('Y-m-d H:i:s')];
+    $user = ['id' => -1, 'name' => 'Guest Admin', 'email' => 'guest@demo.invalid', 'status' => 'active', 'created_at' => date('Y-m-d H:i:s')];
 }
 
 // Fetch extended info
@@ -30,13 +30,14 @@ if ($role === 'student') {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $errors = [];
-    
+
     // Update basic user info
-    $name  = trim($_POST['name'] ?? '');
+    $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
-    
-    if (empty($name) || empty($email)) $errors[] = "Name and email are required.";
-    
+
+    if (empty($name) || empty($email))
+        $errors[] = "Name and email are required.";
+
     if (!$errors) {
         $pdo->prepare("UPDATE users SET name=?, email=? WHERE id=?")->execute([$name, $email, $user_id]);
         $_SESSION['user_name'] = $name;
@@ -45,7 +46,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!empty($_POST['new_password'])) {
             if ($_POST['new_password'] === $_POST['confirm_password']) {
                 $pdo->prepare("UPDATE users SET password=? WHERE id=?")->execute([password_hash($_POST['new_password'], PASSWORD_DEFAULT), $user_id]);
-            } else { $errors[] = "Passwords do not match."; }
+            } else {
+                $errors[] = "Passwords do not match.";
+            }
         }
 
         // Update extended info (Limited for students)
@@ -56,11 +59,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare("UPDATE staff SET phone=?, gender=?, date_of_birth=?, address=?, city=?, state=?, pincode=?, qualification=? WHERE user_id=?")
                 ->execute([$_POST['phone'], $_POST['gender'], $_POST['dob'], $_POST['address'], $_POST['city'], $_POST['state'], $_POST['pincode'], $_POST['qualification'], $user_id]);
         }
-        
+
         if (!$errors) {
             $_SESSION['flash'] = "Profile successfully updated.";
             logActivity($pdo, 'Update Profile', 'System', "User updated their personal profile.");
-            header('Location: '.BASE_URL.'/index.php?page=profile'); exit;
+            header('Location: ' . BASE_URL . '/index.php?page=profile');
+            exit;
         }
     }
 }
@@ -75,7 +79,8 @@ $B = BASE_URL;
 
 <?php if (!empty($errors)): ?>
     <div class="alert alert-danger shadow-sm border-0 mb-4">
-        <ul class="mb-0"><?php foreach($errors as $e) echo "<li>$e</li>"; ?></ul>
+        <ul class="mb-0"><?php foreach ($errors as $e)
+            echo "<li>$e</li>"; ?></ul>
     </div>
 <?php endif; ?>
 
@@ -85,7 +90,8 @@ $B = BASE_URL;
         <div class="card border-0 shadow-sm h-100 overflow-hidden">
             <div class="text-center py-5 bg-light border-bottom">
                 <div class="position-relative d-inline-block mb-3">
-                    <div class="profile-avatar-lg bg-olive text-white rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:100px; height:100px; font-size: 2.5rem; box-shadow: 0 8px 25px rgba(74,124,89,0.3)">
+                    <div class="profile-avatar-lg bg-olive text-white rounded-circle d-flex align-items-center justify-content-center mx-auto"
+                        style="width:100px; height:100px; font-size: 2.5rem; box-shadow: 0 8px 25px rgba(27, 67, 50, 0.3)">
                         <i class="bi bi-person"></i>
                     </div>
                 </div>
@@ -100,15 +106,18 @@ $B = BASE_URL;
                 <ul class="list-group list-group-flush small">
                     <?php if ($role === 'student'): ?>
                         <li class="list-group-item px-4 py-3 d-flex justify-content-between">
-                            <span class="text-muted">Admission No</span> <span class="fw-bold"><?php echo $ext['admission_number'] ?? '—'; ?></span>
+                            <span class="text-muted">Admission No</span> <span
+                                class="fw-bold"><?php echo $ext['admission_number'] ?? '—'; ?></span>
                         </li>
                     <?php elseif ($role === 'faculty'): ?>
                         <li class="list-group-item px-4 py-3 d-flex justify-content-between">
-                            <span class="text-muted">Staff ID</span> <span class="fw-bold"><?php echo $ext['staff_id'] ?? '—'; ?></span>
+                            <span class="text-muted">Staff ID</span> <span
+                                class="fw-bold"><?php echo $ext['staff_id'] ?? '—'; ?></span>
                         </li>
                     <?php endif; ?>
                     <li class="list-group-item px-4 py-3 d-flex justify-content-between">
-                        <span class="text-muted">Joined on</span> <span><?php echo date('M d, Y', strtotime($user['created_at'])); ?></span>
+                        <span class="text-muted">Joined on</span>
+                        <span><?php echo date('M d, Y', strtotime($user['created_at'])); ?></span>
                     </li>
                 </ul>
             </div>
@@ -128,65 +137,84 @@ $B = BASE_URL;
                         <!-- Basic Info -->
                         <div class="col-md-6">
                             <label class="form-label small fw-bold text-muted">Full Display Name</label>
-                            <input type="text" name="name" class="form-control" value="<?php echo htmlspecialchars($user['name']); ?>" required>
+                            <input type="text" name="name" class="form-control"
+                                value="<?php echo htmlspecialchars($user['name']); ?>" required>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-bold text-muted">Email Address</label>
-                            <input type="email" name="email" class="form-control" value="<?php echo htmlspecialchars($user['email']); ?>" required>
+                            <input type="email" name="email" class="form-control"
+                                value="<?php echo htmlspecialchars($user['email']); ?>" required>
                         </div>
 
                         <?php if ($role !== 'admin'): ?>
-                        <div class="col-12"><hr class="my-2 border-light"></div>
-                        
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold text-muted">Phone Number</label>
-                            <input type="text" name="phone" class="form-control" value="<?php echo htmlspecialchars($ext['phone'] ?? ''); ?>">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label small fw-bold text-muted">Gender</label>
-                            <select name="gender" class="form-select">
-                                <option value="male" <?php if(($ext['gender']??'')=='male') echo 'selected'; ?>>Male</option>
-                                <option value="female" <?php if(($ext['gender']??'')=='female') echo 'selected'; ?>>Female</option>
-                                <option value="other" <?php if(($ext['gender']??'')=='other') echo 'selected'; ?>>Other</option>
-                            </select>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label small fw-bold text-muted">Date of Birth</label>
-                            <input type="date" name="dob" class="form-control" value="<?php echo $ext['date_of_birth'] ?? ''; ?>">
-                        </div>
+                            <div class="col-12">
+                                <hr class="my-2 border-light">
+                            </div>
 
-                        <?php if ($role === 'student'): ?>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold text-muted">Permanent Address</label>
-                            <textarea name="permanent_address" class="form-control" rows="2"><?php echo htmlspecialchars($ext['permanent_address']??''); ?></textarea>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold text-muted">Current Address</label>
-                            <textarea name="current_address" class="form-control" rows="2"><?php echo htmlspecialchars($ext['current_address']??''); ?></textarea>
-                        </div>
-                        <?php else: ?>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold text-muted">Residential Address</label>
-                            <textarea name="address" class="form-control" rows="2"><?php echo htmlspecialchars($ext['address']??''); ?></textarea>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-bold text-muted">Highest Qualification</label>
-                            <input type="text" name="qualification" class="form-control" value="<?php echo htmlspecialchars($ext['qualification']??''); ?>">
-                        </div>
-                        <?php endif; ?>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted">Phone Number</label>
+                                <input type="text" name="phone" class="form-control"
+                                    value="<?php echo htmlspecialchars($ext['phone'] ?? ''); ?>">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold text-muted">Gender</label>
+                                <select name="gender" class="form-select">
+                                    <option value="male" <?php if (($ext['gender'] ?? '') == 'male')
+                                        echo 'selected'; ?>>Male
+                                    </option>
+                                    <option value="female" <?php if (($ext['gender'] ?? '') == 'female')
+                                        echo 'selected'; ?>>
+                                        Female</option>
+                                    <option value="other" <?php if (($ext['gender'] ?? '') == 'other')
+                                        echo 'selected'; ?>>Other
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-bold text-muted">Date of Birth</label>
+                                <input type="date" name="dob" class="form-control"
+                                    value="<?php echo $ext['date_of_birth'] ?? ''; ?>">
+                            </div>
 
-                        <div class="col-md-4">
-                            <label class="form-label small fw-bold text-muted">City</label>
-                            <input type="text" name="city" class="form-control" value="<?php echo htmlspecialchars($ext['city']??''); ?>">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label small fw-bold text-muted">State</label>
-                            <input type="text" name="state" class="form-control" value="<?php echo htmlspecialchars($ext['state']??''); ?>">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label small fw-bold text-muted">Pincode</label>
-                            <input type="text" name="pincode" class="form-control" value="<?php echo htmlspecialchars($ext['pincode']??''); ?>">
-                        </div>
+                            <?php if ($role === 'student'): ?>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Permanent Address</label>
+                                    <textarea name="permanent_address" class="form-control"
+                                        rows="2"><?php echo htmlspecialchars($ext['permanent_address'] ?? ''); ?></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Current Address</label>
+                                    <textarea name="current_address" class="form-control"
+                                        rows="2"><?php echo htmlspecialchars($ext['current_address'] ?? ''); ?></textarea>
+                                </div>
+                            <?php else: ?>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Residential Address</label>
+                                    <textarea name="address" class="form-control"
+                                        rows="2"><?php echo htmlspecialchars($ext['address'] ?? ''); ?></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-muted">Highest Qualification</label>
+                                    <input type="text" name="qualification" class="form-control"
+                                        value="<?php echo htmlspecialchars($ext['qualification'] ?? ''); ?>">
+                                </div>
+                            <?php endif; ?>
+
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-muted">City</label>
+                                <input type="text" name="city" class="form-control"
+                                    value="<?php echo htmlspecialchars($ext['city'] ?? ''); ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-muted">State</label>
+                                <input type="text" name="state" class="form-control"
+                                    value="<?php echo htmlspecialchars($ext['state'] ?? ''); ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-muted">Pincode</label>
+                                <input type="text" name="pincode" class="form-control"
+                                    value="<?php echo htmlspecialchars($ext['pincode'] ?? ''); ?>">
+                            </div>
                         <?php endif; ?>
 
                         <!-- Password -->
@@ -195,7 +223,8 @@ $B = BASE_URL;
                                 <i class="bi bi-shield-lock text-olive me-3 fs-3"></i>
                                 <div>
                                     <h6 class="mb-0 fw-bold">Security & Password</h6>
-                                    <p class="text-muted small mb-0">Leave blank if you don't want to change your password.</p>
+                                    <p class="text-muted small mb-0">Leave blank if you don't want to change your
+                                        password.</p>
                                 </div>
                             </div>
                         </div>
@@ -221,7 +250,19 @@ $B = BASE_URL;
 </div>
 
 <style>
-    .badge { font-weight: 600; letter-spacing: 0.5px; border-radius: 6px; }
-    .list-group-item { background: transparent; transition: var(--transition); border-color: rgba(0,0,0,0.03); }
-    .list-group-item:hover { background: rgba(0,0,0,0.01); }
+    .badge {
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border-radius: 6px;
+    }
+
+    .list-group-item {
+        background: transparent;
+        transition: var(--transition);
+        border-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .list-group-item:hover {
+        background: rgba(0, 0, 0, 0.01);
+    }
 </style>

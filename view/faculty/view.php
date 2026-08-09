@@ -26,7 +26,6 @@ $B = BASE_URL;
                 <span class="badge <?php echo $s['status']==='active'?'badge-active':'badge-inactive'; ?> fs-6"><?php echo ucfirst($s['status']); ?></span>
                 <hr>
                 <div class="text-start small">
-                <div class="text-start small">
                     <div class="mb-1"><i class="bi bi-tag me-2 text-muted"></i><strong>Category:</strong> <?php echo htmlspecialchars($s['cat_name']??'—'); ?></div>
                     <div class="mb-1"><i class="bi bi-award me-2 text-muted"></i><strong>Designation:</strong> <?php echo htmlspecialchars($s['desig_name']??'—'); ?></div>
                     <div class="mb-1"><i class="bi bi-calendar me-2 text-muted"></i><strong>Joined:</strong> <?php echo $s['joining_date']??'—'; ?></div>
@@ -54,8 +53,8 @@ $B = BASE_URL;
     </div>
     <div class="col-md-8">
         <div class="card">
-            <div class="card-header p-0">
-                <ul class="nav nav-tabs card-header-tabs" id="staffTabs">
+            <div class="card-header bg-white border-0 p-0">
+                <ul class="nav nav-tabs px-3 pt-2" id="staffTabs">
                     <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#info">Information</button></li>
                     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#activities">Activities</button></li>
                     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#salary">Salary History</button></li>
@@ -74,7 +73,7 @@ $B = BASE_URL;
                     <div class="row g-2">
                         <div class="col-md-4"><small class="text-muted">Salary</small><div class="fw-medium">₹<?php echo number_format($s['salary']??0, 2); ?></div></div>
                         <div class="col-md-4"><small class="text-muted">PAN</small><div class="fw-medium"><?php echo htmlspecialchars($s['pan_number']??'—'); ?></div></div>
-                        <div class="col-md-4"><small class="text-muted">Aadhaar</small><div class="fw-medium"><?php echo htmlspecialchars($s['aadhaar_number']??'—'); ?></div></div>
+                        <div class="col-md-4"><small class="text-muted">Gov. Issued ID</small><div class="fw-medium"><?php echo htmlspecialchars($s['aadhaar_number']??'—'); ?></div></div>
                     </div>
                     <?php if ($s['notes']): ?><h6 class="form-section-title mt-4">Notes</h6><p class="small text-muted"><?php echo nl2br(htmlspecialchars($s['notes'])); ?></p><?php endif; ?>
                 </div>

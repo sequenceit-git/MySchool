@@ -43,7 +43,7 @@ $B = BASE_URL;
         <div class="col-md-3"><label class="form-label">Joining Date</label><input type="date" name="joining_date" class="form-control" value="<?php echo date('Y-m-d'); ?>"></div>
         <div class="col-md-3"><label class="form-label">Salary</label><input type="number" name="salary" class="form-control" step="0.01" placeholder="Monthly Gross"></div>
         <div class="col-md-3"><label class="form-label">PAN Number</label><input type="text" name="pan_number" class="form-control" placeholder="ABCDE1234F"></div>
-        <div class="col-md-3"><label class="form-label">Aadhaar Number</label><input type="text" name="aadhaar_number" class="form-control" placeholder="12-digit UID"></div>
+        <div class="col-md-3"><label class="form-label">Gov. Issued ID Number</label><input type="text" name="aadhaar_number" class="form-control" placeholder="Gov. ID Number"></div>
         <div class="col-md-9"><label class="form-label">Notes</label><textarea name="notes" class="form-control" rows="2" placeholder="Any additional employment remarks..."></textarea></div>
     </div></div></div></div>
     <div class="col-12 d-flex gap-2"><button type="submit" class="btn btn-olive"><i class="bi bi-check2-circle me-1"></i>Save Staff</button><a href="<?php echo $B; ?>/index.php?page=faculty" class="btn btn-outline-secondary">Cancel</a></div>
@@ -53,7 +53,7 @@ $B = BASE_URL;
     <h6><i class="bi bi-info-circle me-2"></i>Staff Addition Help</h6>
     <div class="form-help-grid">
         <div class="help-item"><b>Staff ID</b><span>Automatically generated based on name and year (e.g., TDOE20240001).</span></div>
-        <div class="help-item"><b>PAN/Aadhaar</b><span>Required for payroll and statutory compliance.</span></div>
+        <div class="help-item"><b>PAN/Gov. Issued ID</b><span>Required for payroll and statutory compliance.</span></div>
         <div class="help-item"><b>Category</b><span>Defines the nature of employment (Teaching vs Non-Teaching).</span></div>
     </div>
 </div>

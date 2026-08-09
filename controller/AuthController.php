@@ -101,30 +101,30 @@ if ($action === 'register' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         'password' => $pass
     ];
 
-    $subject = "Registration Approval OTP - Student ERP";
+    $subject = "Registration Approval OTP - MySchool";
     $message = "
     <div style='font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 40px 0; color: #333;'>
         <div style='max-width: 550px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05);'>
-            <div style='background: #4a7c59; padding: 25px; text-align: center; color: #fff;'>
+            <div style='background: #1b4332; padding: 25px; text-align: center; color: #fff;'>
                 <h2 style='margin: 0; font-weight: 600;'>Registration Request</h2>
                 <p style='margin: 5px 0 0 0; opacity: 0.9; font-size: 14px;'>Action required for new user</p>
             </div>
             <div style='padding: 35px;'>
                 <p style='margin-top: 0; font-size: 16px;'>Hello Admin,</p>
-                <p style='color: #555; line-height: 1.5;'>A new user is requesting access to the <strong>Student ERP</strong> platform. Please review their details below:</p>
+                <p style='color: #555; line-height: 1.5;'>A new user is requesting access to the <strong>MySchool</strong> platform. Please review their details below:</p>
                 
                 <div style='background: #fdfdfd; border: 1px solid #eee; border-radius: 8px; padding: 20px; margin: 25px 0;'>
                     <table style='width: 100%; border-collapse: collapse; font-size: 15px;'>
                         <tr><td style='padding: 8px 0; color: #777; width: 35%;'>Name:</td><td style='padding: 8px 0; font-weight: 500;'>{$name}</td></tr>
                         <tr><td style='padding: 8px 0; color: #777;'>Account Role:</td><td style='padding: 8px 0; font-weight: 500; text-transform: capitalize;'>{$role}</td></tr>
-                        <tr><td style='padding: 8px 0; color: #777;'>Email Address:</td><td style='padding: 8px 0; font-weight: 500;'><a href='mailto:{$email}' style='color: #4a7c59; text-decoration: none;'>{$email}</a></td></tr>
+                        <tr><td style='padding: 8px 0; color: #777;'>Email Address:</td><td style='padding: 8px 0; font-weight: 500;'><a href='mailto:{$email}' style='color: #1b4332; text-decoration: none;'>{$email}</a></td></tr>
                         <tr><td style='padding: 8px 0; color: #777;'>Phone Number:</td><td style='padding: 8px 0; font-weight: 500;'>{$phone}</td></tr>
                     </table>
                 </div>
 
-                <div style='background: rgba(74, 124, 89, 0.05); border: 1px dashed #4a7c59; padding: 25px; text-align: center; border-radius: 8px; margin: 30px 0;'>
+                <div style='background: rgba(27, 67, 50, 0.05); border: 1px dashed #1b4332; padding: 25px; text-align: center; border-radius: 8px; margin: 30px 0;'>
                     <p style='margin: 0 0 10px 0; color: #555; font-size: 14px; font-weight: 500;'>Your One-Time Password (OTP)</p>
-                    <h1 style='margin: 0; color: #4a7c59; font-size: 42px; letter-spacing: 8px;'>{$otp}</h1>
+                    <h1 style='margin: 0; color: #1b4332; font-size: 42px; letter-spacing: 8px;'>{$otp}</h1>
                 </div>
                 
                 <p style='color: #888; font-size: 13px; text-align: center; margin: 0;'>
@@ -152,7 +152,7 @@ if ($action === 'register' && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $mail->Port       = env('SMTP_PORT') ?: 465;
         }
 
-        $mail->setFrom(env('SMTP_USER') ?: 'no-reply@studenterp.com', 'Student ERP Admin');
+        $mail->setFrom(env('SMTP_USER') ?: 'no-reply@myschool.com', 'MySchool Admin');
         $mail->addAddress($masterEmail);
         $mail->Subject = $subject;
         $mail->isHTML(true);

@@ -77,7 +77,7 @@ $B = BASE_URL;
             </select></div>
             <div class="col-md-3"><label class="form-label">Religion</label><input type="text" name="religion" class="form-control" value="<?php echo htmlspecialchars($t['religion']??''); ?>"></div>
             <div class="col-md-3"><label class="form-label">Caste Category</label><select name="caste_category" class="form-select"><option value="">Select</option><?php foreach (['General','OBC','SC','ST','EWS','Other'] as $c): ?><option value="<?php echo $c; ?>" <?php echo ($t['caste_category']??'')===$c?'selected':''; ?>><?php echo $c; ?></option><?php endforeach; ?></select></div>
-            <div class="col-md-3"><label class="form-label">Aadhaar No.</label><input type="text" name="aadhaar_number" class="form-control" value="<?php echo htmlspecialchars($t['aadhaar_number']??''); ?>"></div>
+            <div class="col-md-3"><label class="form-label">Gov. Issued ID No.</label><input type="text" name="aadhaar_number" class="form-control" value="<?php echo htmlspecialchars($t['aadhaar_number']??''); ?>"></div>
             <div class="col-md-6"><label class="form-label">Identification Mark 1</label><input type="text" name="identification_mark" class="form-control" value="<?php echo htmlspecialchars($t['identification_mark']??''); ?>"></div>
             <div class="col-md-6"><label class="form-label">Identification Mark 2</label><input type="text" name="identification_mark_extra" class="form-control" value="<?php echo htmlspecialchars($t['identification_mark_extra']??''); ?>"></div>
             <div class="col-md-4"><label class="form-label">Personal Email</label><input type="email" name="personal_email" class="form-control" value="<?php echo htmlspecialchars($t['personal_email']??''); ?>"></div>

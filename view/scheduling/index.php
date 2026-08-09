@@ -85,17 +85,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <td class="text-start p-3">
                 <?php if ($daySchedules): ?>
                 <div class="d-flex flex-wrap gap-2">
-                    <?php foreach ($daySchedules as $sc): ?>
-                    <div class="px-3 py-2 rounded-pill border shadow-sm d-inline-flex align-items-center gap-3 mb-2 me-2" style="background:#fff; border-left:4px solid var(--olive) !important; min-width:220px; border-radius: 12px !important;">
+                    <?php foreach ($daySchedules as $sc): 
+                        $code_hash = crc32($sc['sub_code'] ?? '');
+                        $bg_colors = ['rgba(27,67,50,0.12)', 'rgba(186,26,26,0.12)', 'rgba(211,84,0,0.12)', 'rgba(30,58,138,0.12)', 'rgba(110,74,219,0.12)'];
+                        $text_colors = ['#1b4332', '#ba1a1a', '#d35400', '#1e3a8a', '#6e4ad9'];
+                        $color_idx = abs($code_hash) % count($bg_colors);
+                        $bg_color = $bg_colors[$color_idx];
+                        $text_color = $text_colors[$color_idx];
+                        $fac_name = ($sc['faculty_name'] ? explode(' ', $sc['faculty_name'])[0] : null) ?? '—';
+                    ?>
+                    <div class="px-3 py-2 rounded-pill border shadow-sm d-inline-flex align-items-center gap-3 mb-2 me-2" style="background:#fff; border-left:4px solid <?php echo $text_color; ?> !important; min-width:220px; border-radius: 12px !important;">
                         <div class="text-start">
                             <div class="d-flex align-items-center gap-2">
-                                <span class="badge rounded-pill bg-olive-light text-olive" style="font-size: 0.65rem; border: 1px solid var(--olive)"><?php echo htmlspecialchars($sc['sub_code']); ?></span>
-                                <div class="fw-bold text-dark" style="font-size: 0.85rem;"><?php echo htmlspecialchars($sc['subject_name']); ?></div>
+                                <span class="badge rounded-pill" style="font-size: 0.65rem; background-color: <?php echo $bg_color; ?> !important; color: <?php echo $text_color; ?> !important; border: 1px solid <?php echo $text_color; ?> !important;"><?php echo htmlspecialchars($sc['sub_code']); ?></span>
+                                <div class="fw-bold text-dark" style="font-size: 0.85rem; color: #191c1d !important;"><?php echo htmlspecialchars($sc['subject_name']); ?></div>
                             </div>
                             <div class="d-flex gap-3 mt-1" style="font-size:0.7rem; opacity: 0.8">
                                 <span><i class="bi bi-clock me-1"></i><?php echo date('H:i', strtotime($sc['start_time'])); ?> - <?php echo date('H:i', strtotime($sc['end_time'])); ?></span>
                                 <span><i class="bi bi-geo-alt me-1"></i>R:<?php echo htmlspecialchars($sc['room_number']??'—'); ?></span>
-                                <span><i class="bi bi-person me-1"></i><?php echo htmlspecialchars(explode(' ', $sc['faculty_name'])[0]??'—'); ?></span>
+                                <span><i class="bi bi-person me-1"></i><?php echo htmlspecialchars($fac_name); ?></span>
                             </div>
                         </div>
                     </div>

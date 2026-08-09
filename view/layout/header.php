@@ -28,8 +28,8 @@ $faculty_pages     = ['faculty','staff-add','staff-edit','staff-view','staff-cat
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OliveFlow - <?php echo ucwords(str_replace('-', ' ', $current_page)); ?></title>
-    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    <title>MySchool - <?php echo ucwords(str_replace('-', ' ', $current_page)); ?></title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%231b4332'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='60' font-weight='800' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="<?php echo $B; ?>/assets/css/custom.css?v=<?php echo time(); ?>">
@@ -45,9 +45,8 @@ $faculty_pages     = ['faculty','staff-add','staff-edit','staff-view','staff-cat
 
     <!-- Brand -->
     <a class="topbar-brand" href="<?php echo $B; ?>/index.php?page=dashboard">
-        <div>
-            <img src="<?php echo $B; ?>/assets/images/favicon.png" alt="OliveFlow Logo" style="width:24px; margin-right:4px;">
-            <span class="d-none d-sm-inline">OliveFlow</span>
+        <div class="d-flex align-items-center">
+            <span>MySchool</span>
         </div>
     </a>
 

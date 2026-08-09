@@ -51,8 +51,8 @@ $badge = match($s['status'] ?? '') { 'active'=>'badge-active','inactive'=>'badge
     <!-- Detail Tabs -->
     <div class="col-md-8">
         <div class="card">
-            <div class="card-header p-0">
-                <ul class="nav nav-tabs card-header-tabs" id="profileTabs">
+            <div class="card-header bg-white border-0 p-0">
+                <ul class="nav nav-tabs px-3 pt-2" id="profileTabs">
                     <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#personal">Personal</button></li>
                     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#contact">Contact</button></li>
                     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#guardian">Guardian</button></li>
@@ -80,7 +80,7 @@ $badge = match($s['status'] ?? '') { 'active'=>'badge-active','inactive'=>'badge
                         <?php endforeach; ?>
                         <div class="col-md-4"><small class="text-muted d-block">Religion</small><div class="fw-bold"><?php echo htmlspecialchars($s['religion'] ?? '—'); ?></div></div>
                         <div class="col-md-4"><small class="text-muted d-block">Caste Category</small><div class="fw-bold"><?php echo htmlspecialchars($s['caste_category'] ?? '—'); ?></div></div>
-                        <div class="col-md-4"><small class="text-muted d-block">Aadhaar</small><div class="fw-bold"><?php echo htmlspecialchars($s['aadhaar_number'] ?? '—'); ?></div></div>
+                        <div class="col-md-4"><small class="text-muted d-block">Gov. Issued ID</small><div class="fw-bold"><?php echo htmlspecialchars($s['aadhaar_number'] ?? '—'); ?></div></div>
                         <div class="col-12"><small class="text-muted d-block">Identification Marks</small><div class="fw-bold">1. <?php echo htmlspecialchars($s['identification_mark'] ?: '—'); ?><br>2. <?php echo htmlspecialchars($s['identification_mark_extra'] ?: '—'); ?></div></div>
                     </div>
                 </div>

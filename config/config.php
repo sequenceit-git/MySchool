@@ -24,9 +24,15 @@ function loadEnv($path) {
             $name  = trim($name);
             $value = trim($value);
             if (!empty($name)) {
-                putenv(sprintf('%s=%s', $name, $value));
-                $_ENV[$name] = $value;
-                $_SERVER[$name] = $value;
+                $existing = getenv($name);
+                if ($existing === false) {
+                    putenv(sprintf('%s=%s', $name, $value));
+                    $_ENV[$name] = $value;
+                    $_SERVER[$name] = $value;
+                } else {
+                    $_ENV[$name] = $existing;
+                    $_SERVER[$name] = $existing;
+                }
             }
         }
     }

@@ -187,7 +187,7 @@ $B = BASE_URL;
                         <input type="text" name="religion" class="form-control" value="<?php echo htmlspecialchars($old['religion'] ?? ''); ?>">
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label">Aadhaar No.</label>
+                        <label class="form-label">Gov. Issued ID No.</label>
                         <input type="text" name="aadhaar_number" class="form-control" value="<?php echo htmlspecialchars($old['aadhaar_number'] ?? ''); ?>">
                     </div>
                     <div class="col-md-6">

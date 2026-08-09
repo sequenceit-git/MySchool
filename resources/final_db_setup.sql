@@ -1,4 +1,4 @@
--- Student ERP Full Database Setup
+-- MySchool Full Database Setup
 -- Complete Schema (No Dummy Data)
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
