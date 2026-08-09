@@ -7,12 +7,10 @@ services:
       dockerfile: Dockerfile
     container_name: myschool_web
     restart: always
-    # Port 8080 is commented out since Traefik routes traffic directly through the docker network
-    # ports:
-    #   - "8080:80"
-    # Volume mount is commented out for production self-contained container execution
-    # volumes:
-    #   - .:/var/www/html
+    ports:
+      # Binds only to 127.0.0.1 so Traefik on the host network can reach it safely, 
+      # while keeping it secure from the public internet.
+      - "127.0.0.1:8080:80"
     environment:
       - DB_HOST=db
       - BASE_URL=https://myschool.sequenceit.software
@@ -21,9 +19,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    networks:
-      - internal
-      - traefik_public
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.myschool.rule=Host(`myschool.sequenceit.software`)"
@@ -50,15 +45,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    networks:
-      - internal
 
 volumes:
   db_data:
-
-networks:
-  internal:
-    driver: bridge
-  traefik_public:
-    name: traefik-public # IMPORTANT: Change this to the exact name of your Traefik network (e.g. 'traefik-crkl_default')
-    external: true
