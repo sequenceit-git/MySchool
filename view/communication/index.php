@@ -76,7 +76,7 @@ $B = BASE_URL;
                 <?php if ($rows):
                     foreach ($rows as $r):
                         $icon = match ($r['message_type']) { 'notice' => 'bi-megaphone', 'announcement' => 'bi-broadcast', 'alert' => 'bi-exclamation-triangle', 'event' => 'bi-calendar-event', default => 'bi-chat-dots'};
-                        $pcolor = match ($r['priority']) { 'urgent' => '#ba1a1a', 'high' => '#d35400', 'medium' => '#f39c12', 'low' => '#1b4332', default => '#888'};
+                        $pcolor = match ($r['priority']) { 'urgent' => '#ba1a1a', 'high' => '#d35400', 'medium' => '#f39c12', 'low' => '#004ac6', default => '#888'};
                         ?>
                         <div class="p-3 border-bottom" style="border-left:4px solid <?php echo $pcolor; ?> !important">
                             <div class="d-flex justify-content-between align-items-start">

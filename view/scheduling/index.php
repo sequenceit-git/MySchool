@@ -87,8 +87,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="d-flex flex-wrap gap-2">
                     <?php foreach ($daySchedules as $sc): 
                         $code_hash = crc32($sc['sub_code'] ?? '');
-                        $bg_colors = ['rgba(27,67,50,0.12)', 'rgba(186,26,26,0.12)', 'rgba(211,84,0,0.12)', 'rgba(30,58,138,0.12)', 'rgba(110,74,219,0.12)'];
-                        $text_colors = ['#1b4332', '#ba1a1a', '#d35400', '#1e3a8a', '#6e4ad9'];
+                        $bg_colors = ['rgba(0,74,198,0.12)', 'rgba(186,26,26,0.12)', 'rgba(70,72,212,0.12)', 'rgba(106,30,219,0.12)', 'rgba(0,83,219,0.12)'];
+                        $text_colors = ['#004ac6', '#ba1a1a', '#4648d4', '#6a1edb', '#0053db'];
                         $color_idx = abs($code_hash) % count($bg_colors);
                         $bg_color = $bg_colors[$color_idx];
                         $text_color = $text_colors[$color_idx];
@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="text-start">
                             <div class="d-flex align-items-center gap-2">
                                 <span class="badge rounded-pill" style="font-size: 0.65rem; background-color: <?php echo $bg_color; ?> !important; color: <?php echo $text_color; ?> !important; border: 1px solid <?php echo $text_color; ?> !important;"><?php echo htmlspecialchars($sc['sub_code']); ?></span>
-                                <div class="fw-bold text-dark" style="font-size: 0.85rem; color: #191c1d !important;"><?php echo htmlspecialchars($sc['subject_name']); ?></div>
+                                <div class="fw-bold text-dark" style="font-size: 0.85rem; color: #191c1e !important;"><?php echo htmlspecialchars($sc['subject_name']); ?></div>
                             </div>
                             <div class="d-flex gap-3 mt-1" style="font-size:0.7rem; opacity: 0.8">
                                 <span><i class="bi bi-clock me-1"></i><?php echo date('H:i', strtotime($sc['start_time'])); ?> - <?php echo date('H:i', strtotime($sc['end_time'])); ?></span>

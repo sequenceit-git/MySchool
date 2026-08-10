@@ -20,9 +20,27 @@ $B = BASE_URL;
 <?php if (isset($_SESSION['flash'])): ?><div class="alert alert-success flash-msg"><?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?></div><?php endif; ?>
 <!-- Stats -->
 <div class="row g-3 mb-4">
-    <div class="col-md-4"><div class="stat-card" style="background:var(--olive)"><div><h6>Total Collected</h6><h2>₹<?php echo number_format($totalCollected??0); ?></h2></div><i class="bi bi-cash-stack stat-icon"></i></div></div>
-    <div class="col-md-4"><div class="stat-card" style="background:var(--maroon)"><div><h6>Pending Amount</h6><h2>₹<?php echo number_format($pending??0); ?></h2></div><i class="bi bi-exclamation-circle-fill stat-icon"></i></div></div>
-    <div class="col-md-4"><div class="stat-card" style="background:var(--charcoal)"><div><h6>Total Transactions</h6><h2><?php echo count($rows); ?></h2></div><i class="bi bi-receipt stat-icon"></i></div></div>
+    <div class="col-md-4">
+        <div class="stat-card stat-blue">
+            <h6>Total Collected</h6>
+            <h2>$<?php echo number_format($totalCollected??0); ?></h2>
+            <small><i class="bi bi-wallet2"></i> All Time</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-red">
+            <h6>Pending Amount</h6>
+            <h2>$<?php echo number_format($pending??0); ?></h2>
+            <small><i class="bi bi-exclamation-circle"></i> Overdue</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-slate">
+            <h6>Total Transactions</h6>
+            <h2><?php echo count($rows); ?></h2>
+            <small><i class="bi bi-receipt"></i> Recorded</small>
+        </div>
+    </div>
 </div>
 <!-- Table -->
 <div class="card"><div class="card-header d-flex justify-content-between"><h6 class="mb-0">Fee Transactions</h6><div class="d-flex"><select id="tableFilter" class="form-select form-select-sm me-2" style="width:120px"><option value="">All</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="overdue">Overdue</option></select><input type="text" id="tableSearch" class="form-control form-control-sm" placeholder="Search…" style="width:200px"></div></div>
@@ -36,8 +54,8 @@ $B = BASE_URL;
             <td><?php echo $i+1; ?></td><td><code><?php echo htmlspecialchars($r['receipt_number']??'—'); ?></code></td>
             <td><?php echo htmlspecialchars($r['student_name']); ?></td><td><code><?php echo htmlspecialchars($r['admission_number']); ?></code></td>
             <td><?php echo ucfirst(str_replace('_',' ',$r['fee_type']??'—')); ?></td>
-            <td>₹<?php echo number_format($r['amount_due']); ?></td>
-            <td>₹<?php echo number_format($r['amount_paid']); ?></td>
+            <td>$<?php echo number_format($r['amount_due']); ?></td>
+            <td>$<?php echo number_format($r['amount_paid']); ?></td>
             <td><?php echo $r['transaction_date']; ?></td>
             <td><?php echo ucfirst(str_replace('_',' ',$r['payment_method']??'—')); ?></td>
             <td><span class="badge <?php echo $badge; ?>"><?php echo ucfirst($r['payment_status']); ?></span></td>

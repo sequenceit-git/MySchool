@@ -23,7 +23,7 @@ $B = BASE_URL;
     <div class="col-md-2"><label class="form-label">Semesters</label><input type="number" name="total_semesters" class="form-control" value="<?php echo $t['total_semesters']; ?>"></div>
     <div class="col-md-2"><label class="form-label">Credits</label><input type="number" name="total_credits" class="form-control" value="<?php echo $t['total_credits']; ?>"></div>
     <div class="col-md-2"><label class="form-label">Max Students</label><input type="number" name="max_students" class="form-control" value="<?php echo $t['max_students']; ?>"></div>
-    <div class="col-md-3"><label class="form-label">Fee (₹)</label><input type="number" name="program_fee" class="form-control" value="<?php echo $t['program_fee']; ?>" step="0.01"></div>
+    <div class="col-md-3"><label class="form-label">Fee ($)</label><input type="number" name="program_fee" class="form-control" value="<?php echo $t['program_fee']; ?>" step="0.01"></div>
     <div class="col-md-3"><label class="form-label">Status</label><select name="status" class="form-select"><?php foreach (['active','inactive','draft'] as $s): ?><option value="<?php echo $s; ?>" <?php echo $t['status']===$s?'selected':''; ?>><?php echo ucfirst($s); ?></option><?php endforeach; ?></select></div>
     <div class="col-12"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="3"><?php echo htmlspecialchars($t['description']??''); ?></textarea></div>
 </div></div></div>

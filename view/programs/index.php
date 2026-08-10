@@ -20,8 +20,20 @@ $B = BASE_URL;
     $total  = count($rows);
     $active = count(array_filter($rows, fn($r) => $r['status']==='active'));
     ?>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--olive)"><div><h6>Total Programs</h6><h2><?php echo $total; ?></h2></div><i class="bi bi-mortarboard-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--maroon)"><div><h6>Active</h6><h2><?php echo $active; ?></h2></div><i class="bi bi-check-circle-fill stat-icon"></i></div></div>
+    <div class="col-md-3">
+        <div class="stat-card stat-blue">
+            <h6>Total Programs</h6>
+            <h2><?php echo $total; ?></h2>
+            <small><i class="bi bi-mortarboard"></i> All Programs</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-green">
+            <h6>Active</h6>
+            <h2><?php echo $active; ?></h2>
+            <small><i class="bi bi-check-circle"></i> Running</small>
+        </div>
+    </div>
 </div>
 <div class="card"><div class="card-header d-flex justify-content-between"><h6 class="mb-0">All Programs</h6><div class="d-flex"><select id="tableFilter" class="form-select form-select-sm me-2" style="width:120px"><option value="">All</option><option value="active">Active</option><option value="inactive">Inactive</option></select><input type="text" id="tableSearch" class="form-control form-control-sm" placeholder="Search…" style="width:200px"></div></div>
 <div class="card-body p-0"><div class="table-responsive"><table class="table table-hover mb-0">
@@ -34,7 +46,7 @@ $B = BASE_URL;
             <td><?php echo ucfirst($r['degree_type']??'—'); ?></td>
             <td><?php echo htmlspecialchars($r['dept_name']??'—'); ?></td>
             <td><?php echo $r['duration_years']; ?> yrs</td>
-            <td>₹<?php echo number_format($r['program_fee']); ?></td>
+            <td>$<?php echo number_format($r['program_fee']); ?></td>
             <td><?php echo $r['current_students']; ?>/<?php echo $r['max_students']; ?></td>
             <td><span class="badge <?php echo $r['status']==='active'?'badge-active':($r['status']==='inactive'?'badge-inactive':'badge-pending'); ?>"><?php echo ucfirst($r['status']); ?></span></td>
             <td>

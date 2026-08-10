@@ -35,6 +35,40 @@ document.addEventListener('DOMContentLoaded', function () {
         toggleMobileBtn.addEventListener('click', toggleSidebar);
     }
 
+    // ── Persistent Sidebar Scroll Position ──────────────────────────────────
+    const scrollContainer = document.querySelector('.sidebar-nav-scroll');
+    const scrollKey = 'sidebar_scroll_pos';
+
+    if (scrollContainer) {
+        // Restore scroll position
+        const savedPos = sessionStorage.getItem(scrollKey);
+        if (savedPos !== null) {
+            scrollContainer.scrollTop = parseInt(savedPos, 10);
+        } else {
+            // Scroll active item into view if no saved position
+            const activeItem = scrollContainer.querySelector('.sidebar-nav li.active');
+            if (activeItem) {
+                activeItem.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+            }
+        }
+
+        // Save on scroll (throttled)
+        let scrollTimeout;
+        scrollContainer.addEventListener('scroll', function () {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(function () {
+                sessionStorage.setItem(scrollKey, scrollContainer.scrollTop);
+            }, 50);
+        }, { passive: true });
+
+        // Save immediately when clicking any sidebar link
+        scrollContainer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                sessionStorage.setItem(scrollKey, scrollContainer.scrollTop);
+            });
+        });
+    }
+
     // ── Flash messages / Toasts ────────────────────────────────────────────
     const flashes = document.querySelectorAll('.flash-msg');
     flashes.forEach(function (el) {

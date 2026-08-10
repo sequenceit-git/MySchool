@@ -25,9 +25,27 @@ $teaching = count(array_filter($rows, fn($r) => $r['category_name']==='Teaching 
 $active   = count(array_filter($rows, fn($r) => $r['status']==='active'));
 ?>
 <div class="row g-3 mb-4">
-    <div class="col-md-3"><div class="stat-card" style="background:var(--olive)"><div><h6>Total Staff</h6><h2><?php echo $total; ?></h2></div><i class="bi bi-people-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--maroon)"><div><h6>Teaching</h6><h2><?php echo $teaching; ?></h2></div><i class="bi bi-person-badge-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--charcoal)"><div><h6>Active</h6><h2><?php echo $active; ?></h2></div><i class="bi bi-check-circle-fill stat-icon"></i></div></div>
+    <div class="col-md-3">
+        <div class="stat-card stat-blue">
+            <h6>Total Staff</h6>
+            <h2><?php echo $total; ?></h2>
+            <small><i class="bi bi-people"></i> All Staff</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-purple">
+            <h6>Teaching</h6>
+            <h2><?php echo $teaching; ?></h2>
+            <small><i class="bi bi-person-badge"></i> Faculty</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-green">
+            <h6>Active</h6>
+            <h2><?php echo $active; ?></h2>
+            <small><i class="bi bi-check-circle"></i> On Duty</small>
+        </div>
+    </div>
 </div>
 <!-- Search -->
 <div class="card mb-3"><div class="card-body py-3"><form method="GET" class="d-flex gap-2"><input type="hidden" name="page" value="faculty"><input type="text" name="q" class="form-control" placeholder="Search name, email, ID…" value="<?php echo htmlspecialchars($search); ?>"><button class="btn btn-olive"><i class="bi bi-search"></i></button><a href="<?php echo $B; ?>/index.php?page=faculty" class="btn btn-outline-secondary">Reset</a></form></div></div>

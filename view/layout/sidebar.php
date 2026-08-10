@@ -104,3 +104,12 @@ function inPageGroup(array $pages, string $current): bool {
 
     </div>
 </nav>
+<script>
+    (function () {
+        var sc = document.querySelector('.sidebar-nav-scroll');
+        var pos = sessionStorage.getItem('sidebar_scroll_pos');
+        if (sc && pos !== null) {
+            sc.scrollTop = parseInt(pos, 10);
+        }
+    })();
+</script>

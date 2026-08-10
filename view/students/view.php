@@ -126,7 +126,7 @@ $badge = match($s['status'] ?? '') { 'active'=>'badge-active','inactive'=>'badge
                     <div class="table-responsive"><table class="table table-sm table-hover border">
                         <thead class="bg-light"><tr><th>Receipt</th><th>Type</th><th>Paid</th><th>Fine</th><th>Date</th><th>Status</th></tr></thead>
                         <tbody><?php foreach($fees as $f): ?>
-                            <tr><td><code><?php echo $f['receipt_number']; ?></code></td><td><?php echo ucfirst($f['fee_type']); ?></td><td class="fw-bold"><?php echo number_format($f['amount_paid'],2); ?></td><td class="text-danger">+<?php echo number_format($f['fine_amount'],0); ?></td><td><?php echo $f['transaction_date']; ?></td><td><span class="badge <?php echo $f['payment_status']==='paid'?'badge-active':'badge-inactive'; ?>"><?php echo ucfirst($f['payment_status']); ?></span></td></tr>
+                            <tr><td><code><?php echo $f['receipt_number']; ?></code></td><td><?php echo ucfirst($f['fee_type']); ?></td><td class="fw-bold">$<?php echo number_format($f['amount_paid'],2); ?></td><td class="text-danger">+$<?php echo number_format($f['fine_amount'],0); ?></td><td><?php echo $f['transaction_date']; ?></td><td><span class="badge <?php echo $f['payment_status']==='paid'?'badge-active':'badge-inactive'; ?>"><?php echo ucfirst($f['payment_status']); ?></span></td></tr>
                         <?php endforeach; ?></tbody>
                     </table></div>
                     <?php else: ?><div class="text-center py-4 text-muted"><i class="bi bi-wallet2 fs-2 d-block"></i>No fee records found.</div><?php endif; ?>

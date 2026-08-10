@@ -47,7 +47,7 @@ $B = BASE_URL;
             <div class="card-body">
                 <h6 class="mb-3">Management Summary</h6>
                 <div class="d-flex justify-content-between mb-2"><span>Pending Activities</span><span class="badge bg-warning"><?php echo $pending_acts; ?></span></div>
-                <div class="d-flex justify-content-between"><span>Total Salary Paid</span><span class="fw-bold text-success">₹<?php echo number_format($total_paid??0); ?></span></div>
+                <div class="d-flex justify-content-between"><span>Total Salary Paid</span><span class="fw-bold text-success">$<?php echo number_format($total_paid??0); ?></span></div>
             </div>
         </div>
     </div>
@@ -71,7 +71,7 @@ $B = BASE_URL;
                     </div>
                     <h6 class="form-section-title mt-4">Financial Details</h6>
                     <div class="row g-2">
-                        <div class="col-md-4"><small class="text-muted">Salary</small><div class="fw-medium">₹<?php echo number_format($s['salary']??0, 2); ?></div></div>
+                        <div class="col-md-4"><small class="text-muted">Salary</small><div class="fw-medium">$<?php echo number_format($s['salary']??0, 2); ?></div></div>
                         <div class="col-md-4"><small class="text-muted">PAN</small><div class="fw-medium"><?php echo htmlspecialchars($s['pan_number']??'—'); ?></div></div>
                         <div class="col-md-4"><small class="text-muted">Gov. Issued ID</small><div class="fw-medium"><?php echo htmlspecialchars($s['aadhaar_number']??'—'); ?></div></div>
                     </div>
@@ -124,7 +124,7 @@ $B = BASE_URL;
                                 ?>
                                 <tr>
                                     <td><?php echo $sl['month_year']; ?></td>
-                                    <td><strong>₹<?php echo number_format($sl['amount_paid'] + $sl['bonus'] - $sl['deductions']); ?></strong></td>
+                                    <td><strong>$<?php echo number_format($sl['amount_paid'] + $sl['bonus'] - $sl['deductions']); ?></strong></td>
                                     <td><?php echo ucfirst(str_replace('_',' ',$sl['payment_method'])); ?></td>
                                     <td><?php echo $sl['payment_date']; ?></td>
                                 </tr>

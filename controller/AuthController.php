@@ -105,7 +105,7 @@ if ($action === 'register' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = "
     <div style='font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 40px 0; color: #333;'>
         <div style='max-width: 550px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05);'>
-            <div style='background: #1b4332; padding: 25px; text-align: center; color: #fff;'>
+            <div style='background: #004ac6; padding: 25px; text-align: center; color: #fff;'>
                 <h2 style='margin: 0; font-weight: 600;'>Registration Request</h2>
                 <p style='margin: 5px 0 0 0; opacity: 0.9; font-size: 14px;'>Action required for new user</p>
             </div>
@@ -117,14 +117,14 @@ if ($action === 'register' && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     <table style='width: 100%; border-collapse: collapse; font-size: 15px;'>
                         <tr><td style='padding: 8px 0; color: #777; width: 35%;'>Name:</td><td style='padding: 8px 0; font-weight: 500;'>{$name}</td></tr>
                         <tr><td style='padding: 8px 0; color: #777;'>Account Role:</td><td style='padding: 8px 0; font-weight: 500; text-transform: capitalize;'>{$role}</td></tr>
-                        <tr><td style='padding: 8px 0; color: #777;'>Email Address:</td><td style='padding: 8px 0; font-weight: 500;'><a href='mailto:{$email}' style='color: #1b4332; text-decoration: none;'>{$email}</a></td></tr>
+                        <tr><td style='padding: 8px 0; color: #777;'>Email Address:</td><td style='padding: 8px 0; font-weight: 500;'><a href='mailto:{$email}' style='color: #004ac6; text-decoration: none;'>{$email}</a></td></tr>
                         <tr><td style='padding: 8px 0; color: #777;'>Phone Number:</td><td style='padding: 8px 0; font-weight: 500;'>{$phone}</td></tr>
                     </table>
                 </div>
 
-                <div style='background: rgba(27, 67, 50, 0.05); border: 1px dashed #1b4332; padding: 25px; text-align: center; border-radius: 8px; margin: 30px 0;'>
+                <div style='background: rgba(0, 74, 198, 0.05); border: 1px dashed #004ac6; padding: 25px; text-align: center; border-radius: 8px; margin: 30px 0;'>
                     <p style='margin: 0 0 10px 0; color: #555; font-size: 14px; font-weight: 500;'>Your One-Time Password (OTP)</p>
-                    <h1 style='margin: 0; color: #1b4332; font-size: 42px; letter-spacing: 8px;'>{$otp}</h1>
+                    <h1 style='margin: 0; color: #004ac6; font-size: 42px; letter-spacing: 8px;'>{$otp}</h1>
                 </div>
                 
                 <p style='color: #888; font-size: 13px; text-align: center; margin: 0;'>

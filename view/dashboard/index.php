@@ -44,50 +44,38 @@ foreach (['present', 'absent', 'late', 'excused'] as $s)
 <!-- Stat Cards -->
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-3">
-        <a href="<?php echo BASE_URL; ?>/index.php?page=student-information" class="text-decoration-none">
-            <div class="stat-card d-flex justify-content-between align-items-center" style="background:var(--olive)">
-                <div>
-                    <h6>Total Students</h6>
-                    <h2><?php echo number_format($totalStudents); ?></h2>
-                    <small><i class="bi bi-people"></i> Active</small>
-                </div>
-                <i class="bi bi-people-fill stat-icon"></i>
+        <a href="<?php echo BASE_URL; ?>/index.php?page=student-information" class="text-decoration-none d-block h-100">
+            <div class="stat-card stat-blue">
+                <h6>Total Students</h6>
+                <h2><?php echo number_format($totalStudents); ?></h2>
+                <small><i class="bi bi-people"></i> Active</small>
             </div>
         </a>
     </div>
     <div class="col-6 col-md-3">
-        <a href="<?php echo BASE_URL; ?>/index.php?page=faculty" class="text-decoration-none">
-            <div class="stat-card d-flex justify-content-between align-items-center" style="background:var(--maroon)">
-                <div>
-                    <h6>Faculty & Staff</h6>
-                    <h2><?php echo number_format($totalStaff); ?></h2>
-                    <small><i class="bi bi-person-badge"></i> Active</small>
-                </div>
-                <i class="bi bi-person-badge-fill stat-icon"></i>
+        <a href="<?php echo BASE_URL; ?>/index.php?page=faculty" class="text-decoration-none d-block h-100">
+            <div class="stat-card stat-red">
+                <h6>Faculty & Staff</h6>
+                <h2><?php echo number_format($totalStaff); ?></h2>
+                <small><i class="bi bi-person-badge"></i> Active</small>
             </div>
         </a>
     </div>
     <div class="col-6 col-md-3">
-        <a href="<?php echo BASE_URL; ?>/index.php?page=academic-programs" class="text-decoration-none">
-            <div class="stat-card d-flex justify-content-between align-items-center" style="background:var(--brown)">
-                <div>
-                    <h6>Programs</h6>
-                    <h2><?php echo number_format($totalPrograms); ?></h2>
-                    <small><i class="bi bi-mortarboard"></i> Active</small>
-                </div>
-                <i class="bi bi-mortarboard-fill stat-icon"></i>
+        <a href="<?php echo BASE_URL; ?>/index.php?page=academic-programs" class="text-decoration-none d-block h-100">
+            <div class="stat-card stat-purple">
+                <h6>Programs</h6>
+                <h2><?php echo number_format($totalPrograms); ?></h2>
+                <small><i class="bi bi-mortarboard"></i> Active</small>
             </div>
         </a>
     </div>
     <div class="col-6 col-md-3">
-        <a href="<?php echo BASE_URL; ?>/index.php?page=batch-management" class="text-decoration-none">
-            <div class="stat-card d-flex justify-content-between align-items-center" style="background:var(--charcoal)">
-                <div>
-                    <h6>Active Batches</h6>
-                    <h2><?php echo number_format($totalBatches); ?></h2>
-                    <small><i class="bi bi-grid"></i> Running</small>
-                </div>
-                <i class="bi bi-grid-fill stat-icon"></i>
+        <a href="<?php echo BASE_URL; ?>/index.php?page=batch-management" class="text-decoration-none d-block h-100">
+            <div class="stat-card stat-slate">
+                <h6>Active Batches</h6>
+                <h2><?php echo number_format($totalBatches); ?></h2>
+                <small><i class="bi bi-grid"></i> Running</small>
             </div>
         </a>
     </div>
@@ -260,12 +248,12 @@ foreach (['present', 'absent', 'late', 'excused'] as $s)
                 datasets: [{
                     label: 'Enrollments',
                     data: <?php echo json_encode($chartData); ?>,
-                    borderColor: '#1b4332',
-                    backgroundColor: 'rgba(27, 67, 50, .12)',
+                    borderColor: '#004ac6',
+                    backgroundColor: 'rgba(0, 74, 198, .12)',
                     tension: 0.4,
                     fill: true,
                     pointRadius: 4,
-                    pointBackgroundColor: '#1b4332'
+                    pointBackgroundColor: '#004ac6'
                 }]
             },
             options: {
@@ -278,7 +266,7 @@ foreach (['present', 'absent', 'late', 'excused'] as $s)
             type: 'doughnut',
             data: {
                 labels: <?php echo json_encode($attLabels); ?>,
-                datasets: [{ data: <?php echo json_encode($attData); ?>, backgroundColor: ['#1b4332', '#ba1a1a', '#f1c40f', '#95a5a6'], borderWidth: 0 }]
+                datasets: [{ data: <?php echo json_encode($attData); ?>, backgroundColor: ['#004ac6', '#ba1a1a', '#4648d4', '#6a1edb'], borderWidth: 0 }]
             },
             options: {
                 responsive: true, maintainAspectRatio: false,

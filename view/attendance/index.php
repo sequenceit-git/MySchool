@@ -41,10 +41,34 @@ if (isset($_GET['download']) && $batch_filter) {
 </div>
 <!-- Stats -->
 <div class="row g-3 mb-4">
-    <div class="col-md-3"><div class="stat-card" style="background:var(--olive)"><div><h6>Total Records</h6><h2><?php echo $total; ?></h2></div><i class="bi bi-person-lines-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:#27ae60"><div><h6>Present</h6><h2><?php echo $present; ?></h2></div><i class="bi bi-check-circle-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--maroon)"><div><h6>Absent</h6><h2><?php echo $absent; ?></h2></div><i class="bi bi-x-circle-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:#f39c12"><div><h6>Late</h6><h2><?php echo $late; ?></h2></div><i class="bi bi-clock-fill stat-icon"></i></div></div>
+    <div class="col-md-3">
+        <div class="stat-card stat-blue">
+            <h6>Total Records</h6>
+            <h2><?php echo $total; ?></h2>
+            <small><i class="bi bi-person-lines-fill"></i> Logged</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-green">
+            <h6>Present</h6>
+            <h2><?php echo $present; ?></h2>
+            <small><i class="bi bi-check-circle"></i> On Time</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-red">
+            <h6>Absent</h6>
+            <h2><?php echo $absent; ?></h2>
+            <small><i class="bi bi-x-circle"></i> Not Present</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-amber">
+            <h6>Late</h6>
+            <h2><?php echo $late; ?></h2>
+            <small><i class="bi bi-clock"></i> Delayed</small>
+        </div>
+    </div>
 </div>
 <!-- Filters -->
 <div class="card mb-3"><div class="card-body py-3">

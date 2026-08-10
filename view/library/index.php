@@ -17,10 +17,34 @@ $B = BASE_URL;
 </div>
 <?php if (isset($_SESSION['flash'])): ?><div class="alert alert-success flash-msg"><?php echo $_SESSION['flash']; unset($_SESSION['flash']); ?></div><?php endif; ?>
 <div class="row g-3 mb-4">
-    <div class="col-md-3"><div class="stat-card" style="background:var(--olive)"><div><h6>Total Titles</h6><h2><?php echo count($rows); ?></h2></div><i class="bi bi-journals stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--maroon)"><div><h6>Total Copies</h6><h2><?php echo $totalBooks; ?></h2></div><i class="bi bi-book-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:#27ae60"><div><h6>Available</h6><h2><?php echo $availableBooks; ?></h2></div><i class="bi bi-check-circle-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--charcoal)"><div><h6>Issued</h6><h2><?php echo $totalBooks - $availableBooks; ?></h2></div><i class="bi bi-arrow-right-circle-fill stat-icon"></i></div></div>
+    <div class="col-md-3">
+        <div class="stat-card stat-blue">
+            <h6>Total Titles</h6>
+            <h2><?php echo count($rows); ?></h2>
+            <small><i class="bi bi-journals"></i> Catalog</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-purple">
+            <h6>Total Copies</h6>
+            <h2><?php echo $totalBooks; ?></h2>
+            <small><i class="bi bi-book"></i> Total Stock</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-green">
+            <h6>Available</h6>
+            <h2><?php echo $availableBooks; ?></h2>
+            <small><i class="bi bi-check-circle"></i> On Shelf</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-red">
+            <h6>Issued</h6>
+            <h2><?php echo $totalBooks - $availableBooks; ?></h2>
+            <small><i class="bi bi-arrow-right-circle"></i> Borrowed</small>
+        </div>
+    </div>
 </div>
 <div class="card"><div class="card-header d-flex justify-content-between"><h6 class="mb-0">Library Catalog</h6><div class="d-flex"><select id="tableFilter" class="form-select form-select-sm me-2" style="width:120px"><option value="">All</option><option value="active">Active</option><option value="inactive">Inactive</option></select><input type="text" id="tableSearch" class="form-control form-control-sm" placeholder="Search…" style="width:200px"></div></div>
 <div class="card-body p-0"><div class="table-responsive"><table class="table table-hover mb-0">

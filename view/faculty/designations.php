@@ -42,7 +42,7 @@ $B = BASE_URL;
         <tbody>
         <?php if ($rows): foreach ($rows as $i => $r): ?>
             <tr><td><?php echo $i+1; ?></td><td><code><?php echo htmlspecialchars($r['code']); ?></code></td><td><?php echo htmlspecialchars($r['name']); ?></td><td><?php echo htmlspecialchars($r['grade_level']??'—'); ?></td>
-            <td>₹<?php echo number_format($r['salary_min']??0); ?> – ₹<?php echo number_format($r['salary_max']??0); ?></td>
+            <td>$<?php echo number_format($r['salary_min']??0); ?> – $<?php echo number_format($r['salary_max']??0); ?></td>
             <td>
                 <button class="btn btn-sm btn-outline-primary edit-btn" 
                     data-id="<?php echo $r['id']; ?>" 

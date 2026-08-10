@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pdo->prepare("INSERT INTO fee_transactions (student_id,receipt_number,fee_type,payment_period,amount_due,fine_amount,amount_paid,payment_method,payment_status,transaction_date,due_date,remarks,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
         ->execute([$_POST['student_id'],$receipt,$_POST['fee_type']??'tuition',$_POST['payment_period']??'monthly',$_POST['amount_due'],$_POST['fine_amount']??0,$_POST['amount_paid'],$_POST['payment_method']??'cash',$_POST['payment_status']??'paid',$_POST['transaction_date']??date('Y-m-d'),$_POST['due_date']??null,$_POST['remarks']??null,$_SESSION['user_id']]);
     
-    logActivity($pdo, 'Record Fee', 'Fees', "Recorded payment of ₹$_POST[amount_paid] (Period: $_POST[payment_period], Receipt: $receipt)");
+    logActivity($pdo, 'Record Fee', 'Fees', "Recorded payment of $$_POST[amount_paid] (Period: $_POST[payment_period], Receipt: $receipt)");
     $_SESSION['flash'] = "Payment recorded. Receipt: $receipt";
     header('Location: '.BASE_URL.'/index.php?page=fee-financial'); exit;
 }
@@ -22,9 +22,9 @@ $B = BASE_URL;
     <div class="col-md-3"><label class="form-label">Payment Period</label><select name="payment_period" class="form-select"><?php foreach (['monthly','quarterly','half_yearly','yearly','one_time'] as $pp): ?><option value="<?php echo $pp; ?>"><?php echo ucfirst(str_replace('_',' ',$pp)); ?></option><?php endforeach; ?></select></div>
     <div class="col-md-3"><label class="form-label">Due Date (7th is standard)</label><input type="date" name="due_date" id="due_date" class="form-control" value="<?php echo date('Y-m-07'); ?>"></div>
     <div class="col-md-3"><label class="form-label">Transaction Date</label><input type="date" name="transaction_date" id="transaction_date" class="form-control" value="<?php echo date('Y-m-d'); ?>" onchange="calculateFine()"></div>
-    <div class="col-md-2"><label class="form-label">Amount Due (₹)</label><input type="number" name="amount_due" id="amount_due" class="form-control" step="0.01" required oninput="calculateFine()"></div>
-    <div class="col-md-2"><label class="form-label">Fine (₹) <small>(150/day after 11th)</small></label><input type="number" name="fine_amount" id="fine_amount" class="form-control" step="0.01" value="0" readonly></div>
-    <div class="col-md-2"><label class="form-label">Amount Paid (₹)</label><input type="number" name="amount_paid" id="amount_paid" class="form-control" step="0.01" required></div>
+    <div class="col-md-2"><label class="form-label">Amount Due ($)</label><input type="number" name="amount_due" id="amount_due" class="form-control" step="0.01" required oninput="calculateFine()"></div>
+    <div class="col-md-2"><label class="form-label">Fine ($) <small>(150/day after 11th)</small></label><input type="number" name="fine_amount" id="fine_amount" class="form-control" step="0.01" value="0" readonly></div>
+    <div class="col-md-2"><label class="form-label">Amount Paid ($)</label><input type="number" name="amount_paid" id="amount_paid" class="form-control" step="0.01" required></div>
     <div class="col-md-3"><label class="form-label">Payment Method</label><select name="payment_method" class="form-select"><?php foreach (['cash','cheque','online_transfer','upi','demand_draft'] as $pm): ?><option value="<?php echo $pm; ?>"><?php echo ucfirst(str_replace('_',' ',$pm)); ?></option><?php endforeach; ?></select></div>
     <div class="col-md-3"><label class="form-label">Status</label><select name="payment_status" class="form-select"><?php foreach (['paid','partial','pending','overdue'] as $ps): ?><option value="<?php echo $ps; ?>"><?php echo ucfirst($ps); ?></option><?php endforeach; ?></select></div>
     <div class="col-12"><label class="form-label">Remarks</label><input type="text" name="remarks" class="form-control" placeholder="Any additional notes (e.g., Transaction ID)"></div>

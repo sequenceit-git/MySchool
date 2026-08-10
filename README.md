@@ -110,18 +110,20 @@ MySchool supports seamless local-to-docker switching using a smart environment l
 
 ---
 
-## 5. Lumina Academic Design System
+## 5. Lumina Professional Design System
 
-MySchool is designed around the **Lumina Academic** color profile to evoke institutional authority and administrative clarity:
+MySchool is designed around the **Lumina Professional** color profile and typography (`DESIGN (1).md`) for high-growth clarity and modern enterprise polish:
 
-* **Primary Accents**: Sophisticated Forest Green (`#1B4332`) used for headers, active tabs, and primary action buttons.
-* **Secondary Accents**: Deep Forest Green (`#012D1D`) for sidebars and dark-mode high-contrast headers.
-* **Soft-Semantic Statuses**: KPI cards utilize 8% opacity background color fills with high-contrast text to remain visual but subtle:
-  - Students: Green tint (`rgba(27,67,50,0.08)`)
-  - Faculty: Red tint (`rgba(186,26,26,0.08)`)
-  - Programs: Brown tint (`rgba(64,27,27,0.08)`)
-  - Batches: Slate tint (`rgba(25,28,29,0.08)`)
-* **ID Badges**: Admission codes and roll numbers are rendered as clean, custom navy blue inline badges (`#1E3A8A`) on soft-blue backgrounds to stand out cleanly from tabular data.
+* **Primary Accents**: Vibrant Corporate Blue (`#004AC6` / `#2563EB`) used for topbars, headers, active states, and primary action buttons.
+* **Secondary & Tertiary**: Indigo (`#4648D4`) and Purple (`#6A1EDB`) for multi-category metrics and accents.
+* **Dark High-Contrast Sidebar**: Deep Navy (`#07132B`) for clean visual hierarchy and distraction-free navigation.
+* **Soft-Chroma Statuses**: KPI cards utilize soft pastel chroma fills (8% opacity) with high-contrast text to remain visually quiet even with high information density:
+  - Students / Primary: Blue tint (`rgba(0,74,198,0.08)`)
+  - Alerts / Error: Red tint (`rgba(186,26,26,0.08)`)
+  - Secondary: Indigo tint (`rgba(70,72,212,0.08)`)
+  - Slate: Cool neutral tint (`rgba(25,28,30,0.08)`)
+* **Typography**: Geometric modern **Manrope** font family across all headlines, tables, badges, and labels.
+* **ID Badges**: Admission codes and roll numbers are rendered as clean, custom navy blue inline badges (`#004AC6`) on soft-blue backgrounds to stand out cleanly from tabular data.
 
 ---
 
@@ -134,7 +136,7 @@ MySchool/
 │   ├── AuthController.php          # Login, logout routing & SMTP email notifications
 │   └── StaffController.php         # Staff activity & salary disbursements handlers
 ├── assets/
-│   ├── css/custom.css              # Lumina Academic stylesheet design system
+│   ├── css/custom.css              # Lumina Professional stylesheet design system
 │   └── js/custom.js                # UI layout controllers, flash indicators, confirm prompts
 ├── view/
 │   ├── landing.php                 # Dynamic custom login page

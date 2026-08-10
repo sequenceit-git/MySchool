@@ -66,10 +66,34 @@ $B = BASE_URL;
     $fail = count($rows) - $pass;
 ?>
 <div class="row g-3 mb-4">
-    <div class="col-md-3"><div class="stat-card" style="background:var(--olive)"><div><h6>Records</h6><h2><?php echo count($rows); ?></h2></div><i class="bi bi-list-ol stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:#27ae60"><div><h6>Pass</h6><h2><?php echo $pass; ?></h2></div><i class="bi bi-trophy-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--maroon)"><div><h6>Fail</h6><h2><?php echo $fail; ?></h2></div><i class="bi bi-x-octagon-fill stat-icon"></i></div></div>
-    <div class="col-md-3"><div class="stat-card" style="background:var(--charcoal)"><div><h6>Avg %</h6><h2><?php echo number_format($avg,1); ?>%</h2></div><i class="bi bi-percent stat-icon"></i></div></div>
+    <div class="col-md-3">
+        <div class="stat-card stat-blue">
+            <h6>Records</h6>
+            <h2><?php echo count($rows); ?></h2>
+            <small><i class="bi bi-list-ol"></i> Total Tests</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-green">
+            <h6>Pass</h6>
+            <h2><?php echo $pass; ?></h2>
+            <small><i class="bi bi-trophy"></i> Cleared</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-red">
+            <h6>Fail</h6>
+            <h2><?php echo $fail; ?></h2>
+            <small><i class="bi bi-x-octagon"></i> Backlogs</small>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card stat-purple">
+            <h6>Avg %</h6>
+            <h2><?php echo number_format($avg,1); ?>%</h2>
+            <small><i class="bi bi-percent"></i> Average</small>
+        </div>
+    </div>
 </div>
 <?php endif; ?>
 

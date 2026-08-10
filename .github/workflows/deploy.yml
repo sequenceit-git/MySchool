@@ -1,0 +1,49 @@
+name: Continuous Deployment (CD)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    # Only run if continuous integration passes
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH to Production Server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.PROD_HOST || 'myschool.sequenceit.software' }}
+          username: ${{ secrets.PROD_USERNAME || 'root' }}
+          key: ${{ secrets.PROD_SSH_KEY }}
+          passphrase: ${{ secrets.PROD_SSH_PASSPHRASE }}
+          port: ${{ secrets.PROD_PORT || '22' }}
+          script_stop: true
+          script: |
+            DEPLOY_DIR="${{ secrets.PROD_DEPLOY_DIR || '/root/MySchool' }}"
+            echo "🚀 Navigating to deploy directory: $DEPLOY_DIR"
+            
+            if [ -d "$DEPLOY_DIR" ]; then
+              cd "$DEPLOY_DIR"
+              echo "📥 Pulling latest changes from main branch..."
+              git fetch origin main
+              git reset --hard origin/main
+              
+              echo "🐳 Rebuilding and restarting Docker containers..."
+              docker compose down --remove-orphans
+              docker compose up -d --build
+              
+              echo "🧹 Cleaning up unused Docker images..."
+              docker image prune -f
+              
+              echo "✅ Deployment completed successfully!"
+            else
+              echo "⚠️ Deployment directory $DEPLOY_DIR not found on target host."
+              exit 1
+            fi

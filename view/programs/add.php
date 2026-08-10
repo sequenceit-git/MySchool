@@ -21,7 +21,7 @@ $B = BASE_URL;
     <div class="col-md-2"><label class="form-label">Semesters</label><input type="number" name="total_semesters" class="form-control" value="8" min="1" max="12"></div>
     <div class="col-md-2"><label class="form-label">Total Credits</label><input type="number" name="total_credits" class="form-control" value="120" placeholder="e.g. 160"></div>
     <div class="col-md-2"><label class="form-label">Max Students</label><input type="number" name="max_students" class="form-control" value="100" placeholder="e.g. 60"></div>
-    <div class="col-md-3"><label class="form-label">Program Fee (₹)</label><input type="number" name="program_fee" class="form-control" value="0" step="0.01" placeholder="Total Course Fee"></div>
+    <div class="col-md-3"><label class="form-label">Program Fee ($)</label><input type="number" name="program_fee" class="form-control" value="0" step="0.01" placeholder="Total Course Fee"></div>
     <div class="col-12"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="3" placeholder="Overview of the course and objectives..."></textarea></div>
 </div></div></div>
 <div class="d-flex gap-2"><button type="submit" class="btn btn-olive">Save Program</button><a href="<?php echo $B; ?>/index.php?page=academic-programs" class="btn btn-outline-secondary">Cancel</a></div>

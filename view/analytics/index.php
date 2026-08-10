@@ -24,36 +24,31 @@ $B = BASE_URL;
 <!-- KPIs -->
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-3">
-        <div class="stat-card" style="background:var(--olive)">
-            <div>
-                <h6>Students</h6>
-                <h2><?php echo $totalStudents; ?></h2>
-            </div><i class="bi bi-people-fill stat-icon"></i>
+        <div class="stat-card stat-blue">
+            <h6>Students</h6>
+            <h2><?php echo $totalStudents; ?></h2>
+            <small><i class="bi bi-people"></i> Enrolled</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="stat-card" style="background:var(--maroon)">
-            <div>
-                <h6>Staff</h6>
-                <h2><?php echo $totalStaff; ?></h2>
-            </div><i class="bi bi-person-badge-fill stat-icon"></i>
+        <div class="stat-card stat-purple">
+            <h6>Staff</h6>
+            <h2><?php echo $totalStaff; ?></h2>
+            <small><i class="bi bi-person-badge"></i> Faculty</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="stat-card" style="background:var(--brown)">
-            <div>
-                <h6>Revenue</h6>
-                <h2>₹<?php echo $totalRevenue > 1000 ? number_format($totalRevenue / 1000, 0) . 'K' : number_format($totalRevenue); ?>
-                </h2>
-            </div><i class="bi bi-bank stat-icon"></i>
+        <div class="stat-card stat-green">
+            <h6>Revenue</h6>
+            <h2>$<?php echo $totalRevenue > 1000 ? number_format($totalRevenue / 1000, 0) . 'K' : number_format($totalRevenue); ?></h2>
+            <small><i class="bi bi-wallet2"></i> Collected</small>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="stat-card" style="background:var(--charcoal)">
-            <div>
-                <h6>Exams</h6>
-                <h2><?php echo $totalExams; ?></h2>
-            </div><i class="bi bi-pencil-square stat-icon"></i>
+        <div class="stat-card stat-slate">
+            <h6>Exams</h6>
+            <h2><?php echo $totalExams; ?></h2>
+            <small><i class="bi bi-pencil-square"></i> Scheduled</small>
         </div>
     </div>
 </div>
@@ -105,17 +100,17 @@ $B = BASE_URL;
     document.addEventListener('DOMContentLoaded', function () {
         new Chart(document.getElementById('programChart'), {
             type: 'bar',
-            data: { labels: programData.labels, datasets: [{ label: 'Students', data: programData.data, backgroundColor: 'rgba(27, 67, 50, .7)', borderColor: '#1b4332', borderWidth: 1 }] },
+            data: { labels: programData.labels, datasets: [{ label: 'Students', data: programData.data, backgroundColor: 'rgba(0, 74, 198, .75)', borderColor: '#004ac6', borderWidth: 1 }] },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
         });
         new Chart(document.getElementById('genderChart'), {
             type: 'doughnut',
-            data: { labels: genderData.labels, datasets: [{ data: genderData.data, backgroundColor: ['#1b4332', '#ba1a1a', '#401b1b'], borderWidth: 0 }] },
+            data: { labels: genderData.labels, datasets: [{ data: genderData.data, backgroundColor: ['#004ac6', '#4648d4', '#6a1edb'], borderWidth: 0 }] },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
         });
         new Chart(document.getElementById('yearChart'), {
             type: 'line',
-            data: { labels: yearData.labels, datasets: [{ label: 'Enrollments', data: yearData.data, borderColor: '#1b4332', backgroundColor: 'rgba(27, 67, 50, .1)', tension: .4, fill: true, pointRadius: 5 }] },
+            data: { labels: yearData.labels, datasets: [{ label: 'Enrollments', data: yearData.data, borderColor: '#004ac6', backgroundColor: 'rgba(0, 74, 198, .12)', tension: .4, fill: true, pointRadius: 5 }] },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
         });
     });
